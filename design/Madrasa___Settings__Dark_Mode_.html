@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — System &amp; Profile Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#9b8f7c",
+            "tertiary": "#eac35c",
+            "outline-variant": "#4e4636",
+            "on-primary": "#402d00",
+            "primary-fixed-dim": "#f1bf4f",
+            "surface-tint": "#f1bf4f",
+            "on-tertiary": "#3e2e00",
+            "primary-fixed": "#ffdf9f",
+            "tertiary-fixed": "#ffdf93",
+            "surface-bright": "#2a3959",
+            "on-surface": "#d9e2ff",
+            "on-tertiary-fixed-variant": "#594400",
+            "on-background": "#d9e2ff",
+            "surface-container": "#0f1f3e",
+            "inverse-primary": "#795900",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#513d00",
+            "tertiary-container": "#cda844",
+            "on-primary-fixed": "#261a00",
+            "on-primary-fixed-variant": "#5c4300",
+            "inverse-surface": "#d9e2ff",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "surface-container-high": "#1b2949",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface": "#021231",
+            "on-secondary-container": "#a6b8e8",
+            "primary-container": "#d4a537",
+            "secondary-container": "#364872",
+            "secondary-fixed": "#d9e2ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#263454",
+            "background": "#021231",
+            "inverse-on-surface": "#213050",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#0a1a39",
+            "surface-variant": "#263454",
+            "surface-dim": "#021231",
+            "on-tertiary-fixed": "#241a00",
+            "error-container": "#93000a",
+            "secondary": "#b4c6f7",
+            "on-secondary-fixed": "#031a42",
+            "primary": "#f2c050",
+            "on-secondary": "#1c2f57",
+            "on-primary-container": "#533c00",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-surface-variant": "#d2c5b0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(217, 226, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(0, 13, 42, 0.65);
+      border-radius: 24px;
+    }
+    .gold-pill-active {
+      background: linear-gradient(135deg, rgba(212, 165, 55, 0.2), rgba(242, 192, 80, 0.12));
+      border: 1px solid rgba(242, 192, 80, 0.45);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.22);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #d4a537 0%, #f2c050 100%);
+      box-shadow: 0 4px 20px rgba(212, 165, 55, 0.28);
+    }
+    .gold-btn:hover {
+      box-shadow: 0 6px 26px rgba(242, 192, 80, 0.42);
+    }
+    .lite-mode .glass-card {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: #0f1f3e;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-[120px]"></div>
+<div class="absolute bottom-0 left-64 w-[420px] h-[420px] rounded-full bg-secondary-container/20 blur-[120px]"></div>
+</div>
+<!-- Fixed Left SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-xl transition-transform duration-300 -translate-x-full lg:translate-x-0" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-4 mb-6">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center overflow-hidden border border-primary/30 shadow-md shrink-0">
+<img alt="Madrasa Institutional Crest" class="w-full h-full object-cover" data-alt="A refined metallic gold Islamic geometric institutional crest emblem set against a deep midnight navy background, rendered in a sleek 3D luxury corporate style with subtle studio rim lighting and crisp architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5gjBUyViTxqO8rErCHYZ7uWymWIJ43eVmqFmvYXAMrE9ioWKplxBLRWr5as0nBEFc6LoptTXL3d6OhZk7RP5nc3l4ai1jzZNe640XtgfUwMFI0_-dbzjjPujvs2V8FR_WII9rPbAICTdGaEwiDGHnZEYLiwWxM_74xoMZtaIViTC2j_72TzkInndtbHuD2z5kvxKEVqH6AQQk0FEb6lwG3_T6wLvbpgLBb3oJPyo"/>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary dark:text-primary leading-tight">Madrasa</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Academic Administration</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-lg text-label-lg">Students</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-lg text-label-lg">Fees &amp; Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg">Overdue</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+<span class="font-label-lg text-label-lg">Bus</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-label-lg text-label-lg">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+<!-- Active Settings Pill -->
+<a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full gold-pill-active text-primary dark:text-primary font-bold transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-lg text-label-lg font-bold">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-3 py-3 rounded-xl bg-surface-container-low/80 border border-on-surface/5">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Academic Year 2025–26</span>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col relative z-10">
+<!-- Sticky TopNavBar -->
+<header class="sticky top-0 w-full z-30 flex items-center justify-between px-4 md:px-8 h-[72px] bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-md">
+<!-- Left: Mobile Menu + Title + Search -->
+<div class="flex items-center gap-4 flex-1">
+<button aria-label="Open Navigation" class="lg:hidden p-2 rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface tracking-tight hidden sm:block">Settings</h1>
+<!-- Global Search Bar -->
+<div class="relative max-w-xs w-full ml-0 sm:ml-4">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-lowest/90 border border-on-surface/10 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all" placeholder="Search settings, preferences..." type="text"/>
+</div>
+</div>
+<!-- Right: Language, Dark Mode, Notifications, Avatar -->
+<div class="flex items-center gap-2 md:gap-3">
+<!-- Quick Language Pill -->
+<button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" title="Switch Language (English / Soomaali / አማርኛ)" type="button">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span class="font-label-md text-label-md">EN</span>
+</button>
+<button aria-label="Toggle Dark Mode" class="p-2 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border border-primary/40 ml-1 shrink-0">
+<img alt="Administrator Profile Avatar" class="w-full h-full object-cover" data-alt="Portrait of a dignified East African male school administrator in his forties wearing a crisp dark navy tailored blazer and subtle gold-rimmed glasses, illuminated by warm studio lighting against a deep navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsQcp7WmAvdw10UHBCb3Flcw7-z2r-wlEQK76pw_oSwhwNTbZmFvXbjecNn_wu1MFdY0xusonW95pc2fDtRD3B4_SmKTHAxlOj06xSm99fEaluYB8yaARgJvTGnb6avLtyS8D8M3qqtfjJpaUvmECsyY7sMt4_vb3IbY3v5AMYClBXs5C7Sm984MedDeK6F7dXFT5Rpz6em671f8bjMju1Zt8cgRNCkUnpP8xmOWY"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Header Card -->
+<section class="glass-card p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 md:gap-8 relative overflow-hidden">
+<div class="w-28 h-28 md:w-32 md:h-32 rounded-2xl overflow-hidden shrink-0 bg-surface-container-lowest/80 border border-primary/25 shadow-lg">
+<img alt="3D metallic gold gears and glowing toggle switch" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcjFDee1Q1ro50thqEYjX8apgCPoliM5cYNR7coRRFcrOg-XOVXfGsncG-45lcdzJuWbgbys5lZZH_moqp3rPTuFe-xgvI7IxHwBSshkC-9zroPO8oUyUKv6m9mCGMUPEbd1pqLR4tW8Atsnn9GQxCMY28QZqeAvTSUucBQkMGHvG5aMIskvhHX4T9t4Ma1rxdFKCkaHqZcBVgNH8LqBwX1l2Dd4c_qANJL_K9Wp0"/>
+</div>
+<div class="text-center md:text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary/30 text-primary font-label-md text-label-md mb-3">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Control Center</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">System &amp; Profile Settings</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1.5 max-w-2xl">
+            Manage language, appearance, performance, and administrator account
+          </p>
+</div>
+</section>
+<!-- 2-Column Glassmorphism Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Preferences -->
+<section class="lg:col-span-7 glass-card p-6 md:p-8 flex flex-col justify-between space-y-8">
+<div class="space-y-7">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">display_settings</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Preferences</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Customize localization, visual theme, and device performance</p>
+</div>
+</div>
+<!-- Language Selector -->
+<div class="space-y-3">
+<label class="block font-title-md text-title-md text-on-surface">Language Selector</label>
+<div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-surface-container-lowest/90 border border-on-surface/10" id="language-control">
+<button class="lang-btn py-2.5 px-3 rounded-xl font-label-lg text-label-lg font-bold gold-btn text-on-primary-container transition-all duration-200" data-lang="en" type="button">
+                  English
+                </button>
+<button class="lang-btn py-2.5 px-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-200" data-lang="so" type="button">
+                  Soomaali
+                </button>
+<button class="lang-btn py-2.5 px-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-200" data-lang="am" type="button">
+                  አማርኛ
+                </button>
+</div>
+</div>
+<!-- Theme Mode -->
+<div class="space-y-3">
+<label class="block font-title-md text-title-md text-on-surface">Theme Mode</label>
+<div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-surface-container-lowest/90 border border-on-surface/10 max-w-sm" id="theme-control">
+<button class="theme-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-200" data-theme="light" type="button">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+<span>Light</span>
+</button>
+<button class="theme-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-label-lg text-label-lg font-bold gold-btn text-on-primary-container transition-all duration-200" data-theme="dark" type="button">
+<span class="material-symbols-outlined text-[18px]">dark_mode</span>
+<span>Dark</span>
+</button>
+</div>
+</div>
+<!-- Lite Mode Toggle Switch -->
+<div class="p-5 rounded-2xl bg-surface-container-lowest/70 border border-on-surface/10 flex items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="font-title-md text-title-md text-on-surface">Lite Mode</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Lite Mode — Reduce glassmorphism &amp; heavy animations for faster performance on older devices
+                </p>
+</div>
+<button aria-checked="false" class="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-variant transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/50 w-12" id="lite-mode-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-on-surface shadow-md ring-0 transition duration-200 ease-in-out translate-x-0" id="lite-mode-knob"></span>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-on-surface/10 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Preferences auto-sync with your institutional profile</span>
+<span class="text-primary">v2.4.0</span>
+</div>
+</section>
+<!-- Right Column: Administrator Profile -->
+<section class="lg:col-span-5 glass-card p-6 md:p-8 flex flex-col justify-between space-y-6">
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Administrator Profile</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Account details &amp; session security</p>
+</div>
+</div>
+<!-- Profile Identity Card -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-lowest/70 border border-on-surface/10">
+<div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-primary/50 shrink-0 shadow-md">
+<img alt="Ustadh Ibrahim Hassan" class="w-full h-full object-cover" data-alt="Portrait of a dignified East African male school administrator in his forties wearing a crisp dark navy tailored blazer and subtle gold-rimmed glasses, illuminated by warm studio lighting against a deep navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB568qWBI5bMTCpECPhOmBuUIsP2zO-YwTXJb052PzuIBfeDqM-JM23xMQV9LQbUivWVApMk-QwEpIfNc1s1Yi5O1OiOWhk4z57mr934r82H1cNENyCOqpqECOTvD8J18DKh8nqQjHdo2oZWBAIKXyNHrO1MeBjcA78NvClw8UKefgTQygBJ0T9idg-Oel6ATqE6vVRoW2YCbcy5IP7hCztI-qEmiBu4ArM9T3W5sk"/>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Ustadh Ibrahim Hassan</h4>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary/30 text-primary font-label-md text-label-md mt-1">
+                  Admin / Accountant
+                </span>
+</div>
+</div>
+<!-- Contact & Role Fields -->
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">mail</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-lowest border border-on-surface/10 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all" type="email" value="director@madrasa.edu"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">call</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-lowest border border-on-surface/10 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 transition-all" type="tel" value="+251 91 123 4567"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-4 space-y-3">
+<button class="w-full py-3 px-6 rounded-full gold-btn text-on-primary-container font-label-lg text-label-lg font-bold transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Save Changes</span>
+</button>
+<button class="w-full py-2.5 px-6 rounded-full border border-error/40 text-error hover:bg-error-container/20 font-label-lg text-label-lg transition-all duration-200 active:scale-95 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Log Out</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-surface-container-high border border-primary/40 text-on-surface shadow-xl" id="toast">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="font-label-lg text-label-lg">Settings saved successfully</span>
+</div>
+<script>
+    // Mobile Sidebar Toggle
+    const sidebar = document.getElementById('sidebar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    mobileMenuBtn?.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Language Segmented Control
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.className = 'lang-btn py-2.5 px-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-200';
+        });
+        btn.className = 'lang-btn py-2.5 px-3 rounded-xl font-label-lg text-label-lg font-bold gold-btn text-on-primary-container transition-all duration-200';
+      });
+    });
+
+    // Theme Mode Segmented Control
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.className = 'theme-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-200';
+        });
+        btn.className = 'theme-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-label-lg text-label-lg font-bold gold-btn text-on-primary-container transition-all duration-200';
+      });
+    });
+
+    // Lite Mode Toggle
+    const liteToggle = document.getElementById('lite-mode-toggle');
+    const liteKnob = document.getElementById('lite-mode-knob');
+    liteToggle?.addEventListener('click', () => {
+      const isChecked = liteToggle.getAttribute('aria-checked') === 'true';
+      liteToggle.setAttribute('aria-checked', String(!isChecked));
+      document.body.classList.toggle('lite-mode', !isChecked);
+      if (!isChecked) {
+        liteToggle.classList.remove('bg-surface-variant');
+        liteToggle.classList.add('bg-primary-container');
+        liteKnob.classList.remove('translate-x-0', 'bg-on-surface');
+        liteKnob.classList.add('translate-x-5', 'bg-on-primary-container');
+      } else {
+        liteToggle.classList.add('bg-surface-variant');
+        liteToggle.classList.remove('bg-primary-container');
+        liteKnob.classList.add('translate-x-0', 'bg-on-surface');
+        liteKnob.classList.remove('translate-x-5', 'bg-on-primary-container');
+      }
+    });
+
+    // Save Changes Toast
+    const saveBtn = document.getElementById('save-btn');
+    const toast = document.getElementById('toast');
+    saveBtn?.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    });
+  </script>
+</body></html>

@@ -1,0 +1,309 @@
+import React, { useMemo, useState } from 'react';
+import { DESIGN_ASSETS } from '../../data/seedData';
+import { useMadrasa } from '../../context/MadrasaContext';
+import { ResilientImage } from '../../components/ResilientImage';
+
+const BASELINE_NOV_RATES: Record<string, { present: number; late: number; absent: number; total: number }> = {
+  '2025-11-03': { present: 43, late: 2, absent: 1, total: 46 },
+  '2025-11-04': { present: 44, late: 1, absent: 1, total: 46 },
+  '2025-11-05': { present: 40, late: 2, absent: 4, total: 46 },
+  '2025-11-06': { present: 45, late: 1, absent: 0, total: 46 },
+  '2025-11-07': { present: 42, late: 2, absent: 2, total: 46 },
+  '2025-11-10': { present: 43, late: 2, absent: 1, total: 46 },
+  '2025-11-11': { present: 35, late: 3, absent: 8, total: 46 },
+  '2025-11-12': { present: 44, late: 1, absent: 1, total: 46 },
+  '2025-11-13': { present: 45, late: 1, absent: 0, total: 46 },
+  '2025-11-14': { present: 44, late: 1, absent: 1, total: 46 },
+};
+
+export const HistoryPage: React.FC = () => {
+  const {
+    classes,
+    attendanceSessions,
+    setSelectedClassId,
+    setEditingAttendanceDate,
+    setTeacherRoute,
+  } = useMadrasa();
+
+  const [classFilter, setClassFilter] = useState<string>('cls-3b');
+  const [year, setYear] = useState<number>(2025);
+  const [month, setMonth] = useState<number>(10); // 10 = November
+  const [selectedDateKey, setSelectedDateKey] = useState<string>('2025-11-14');
+
+  const monthLabel = new Date(year, month, 1).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDayOfWeek = new Date(year, month, 1).getDay(); // 0 = Sun
+
+  const dayLookup = useMemo(() => {
+    const map: Record<
+      string,
+      {
+        present: number;
+        late: number;
+        absent: number;
+        total: number;
+        notableItems: string[];
+        classId: string;
+      }
+    > = {};
+
+    for (const [k, v] of Object.entries(BASELINE_NOV_RATES)) {
+      map[k] = { ...v, notableItems: [], classId: classFilter };
+    }
+
+    for (const s of attendanceSessions) {
+      if (s.classId === classFilter || classFilter === 'all') {
+        map[s.dateKey] = {
+          present: s.presentCount,
+          late: s.lateCount,
+          absent: s.absentCount,
+          total: Math.max(1, s.totalCount),
+          notableItems: s.notableItems,
+          classId: s.classId,
+        };
+      }
+    }
+    return map;
+  }, [attendanceSessions, classFilter]);
+
+  const shiftMonth = (delta: number) => {
+    const d = new Date(year, month + delta, 1);
+    setYear(d.getFullYear());
+    setMonth(d.getMonth());
+  };
+
+  const selectedDetail = dayLookup[selectedDateKey];
+  const selectedClass = classes.find((c) => c.id === (selectedDetail?.classId || classFilter)) || classes[0];
+
+  const handleEditRecord = () => {
+    setSelectedClassId(selectedClass.id);
+    setEditingAttendanceDate(selectedDateKey);
+    setTeacherRoute('take-attendance');
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <section className="glass-card rounded-3xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex items-center gap-4">
+          <ResilientImage
+            src={DESIGN_ASSETS.historyCalendar}
+            alt="Attendance History"
+            className="w-16 h-16 rounded-2xl object-contain shrink-0"
+            fallbackIcon="calendar_month"
+          />
+          <div>
+            <h1 className="font-display text-2xl font-extrabold text-on-surface">
+              Attendance History
+            </h1>
+            <p className="text-sm text-on-surface-variant mt-0.5">
+              Inspect monthly roll call trends and edit past class records
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={classFilter}
+            onChange={(e) => setClassFilter(e.target.value)}
+            className="px-4 py-2 rounded-full bg-surface-container-lowest/70 border border-outline-variant/40 text-xs font-bold text-on-surface focus:outline-none focus:border-primary"
+          >
+            {classes.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.grade} • {c.section}
+              </option>
+            ))}
+          </select>
+
+          <div className="flex items-center gap-2 bg-surface-container-lowest/70 border border-outline-variant/40 rounded-full px-2 py-1">
+            <button
+              type="button"
+              onClick={() => shiftMonth(-1)}
+              className="p-1 rounded-full hover:bg-surface-container-high text-on-surface cursor-pointer"
+              aria-label="Previous month"
+            >
+              <span className="material-symbols-outlined text-base">chevron_left</span>
+            </button>
+            <span className="text-xs font-bold text-on-surface px-2 min-w-[110px] text-center">
+              {monthLabel}
+            </span>
+            <button
+              type="button"
+              onClick={() => shiftMonth(1)}
+              className="p-1 rounded-full hover:bg-surface-container-high text-on-surface cursor-pointer"
+              aria-label="Next month"
+            >
+              <span className="material-symbols-outlined text-base">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Calendar + Detail Split */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Monthly Calendar */}
+        <div className="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-bold text-on-surface">{monthLabel}</h2>
+            <div className="flex items-center gap-3 text-[11px] font-bold">
+              <span className="flex items-center gap-1 text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" /> &gt;90%
+              </span>
+              <span className="flex items-center gap-1 text-amber-400">
+                <span className="w-2 h-2 rounded-full bg-amber-400" /> 80–89%
+              </span>
+              <span className="flex items-center gap-1 text-rose-400">
+                <span className="w-2 h-2 rounded-full bg-rose-400" /> &lt;80%
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-bold uppercase text-on-surface-variant">
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
+              <div key={d} className="py-1">
+                {d}
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-7 gap-2">
+            {Array.from({ length: firstDayOfWeek }).map((_, idx) => (
+              <div key={`empty-${idx}`} className="h-14 sm:h-16" />
+            ))}
+            {Array.from({ length: daysInMonth }, (_, idx) => {
+              const dayNum = idx + 1;
+              const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+              const record = dayLookup[dateKey];
+              const pct = record ? Math.round((record.present / record.total) * 100) : null;
+              const isSelected = selectedDateKey === dateKey;
+
+              const pillTone =
+                pct === null
+                  ? 'text-on-surface-variant/60 bg-surface-container-lowest/30'
+                  : pct >= 90
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                  : pct >= 80
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                  : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+              return (
+                <button
+                  key={dateKey}
+                  type="button"
+                  onClick={() => setSelectedDateKey(dateKey)}
+                  className={`h-14 sm:h-16 rounded-2xl border p-1.5 flex flex-col items-center justify-between transition-all cursor-pointer ${
+                    isSelected
+                      ? 'border-primary ring-2 ring-primary/40 bg-primary/15'
+                      : 'border-outline-variant/20 hover:border-primary/40'
+                  } ${pillTone}`}
+                >
+                  <span className="text-xs font-bold tabular-nums">{dayNum}</span>
+                  {pct !== null ? (
+                    <span className="text-[10px] font-extrabold tabular-nums">{pct}%</span>
+                  ) : (
+                    <span className="text-[10px] opacity-40">—</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Selected Day Detail Panel */}
+        <div className="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div className="space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                  Selected Day Detail
+                </p>
+                <h3 className="font-display text-xl font-bold text-on-surface mt-0.5">
+                  {new Date(`${selectedDateKey}T12:00:00`).toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </h3>
+                <p className="text-xs text-on-surface-variant mt-0.5">
+                  {selectedClass?.grade} • {selectedClass?.section}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleEditRecord}
+                className="px-4 py-2 rounded-full bg-primary/15 hover:bg-primary/25 text-xs font-bold text-primary flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <span className="material-symbols-outlined text-sm">edit</span>
+                <span>Edit Record</span>
+              </button>
+            </div>
+
+            {selectedDetail ? (
+              <>
+                <div className="grid grid-cols-3 gap-3 text-center">
+                  <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+                    <p className="text-[11px] font-bold text-emerald-400 uppercase">Present</p>
+                    <p className="font-display text-2xl font-extrabold text-on-surface tabular-nums">
+                      {selectedDetail.present}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+                    <p className="text-[11px] font-bold text-amber-400 uppercase">Late</p>
+                    <p className="font-display text-2xl font-extrabold text-on-surface tabular-nums">
+                      {selectedDetail.late}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20">
+                    <p className="text-[11px] font-bold text-rose-400 uppercase">Absent</p>
+                    <p className="font-display text-2xl font-extrabold text-on-surface tabular-nums">
+                      {selectedDetail.absent}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 pt-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+                    Notable Absences & Lates
+                  </p>
+                  {selectedDetail.notableItems.length > 0 ? (
+                    selectedDetail.notableItems.map((note, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 rounded-2xl bg-surface-container-high/50 border border-outline-variant/25 text-xs text-on-surface"
+                      >
+                        {note}
+                      </div>
+                    ))
+                  ) : (
+                    <div className="p-4 rounded-2xl bg-surface-container-high/40 text-xs text-on-surface-variant">
+                      {selectedDetail.absent > 0 || selectedDetail.late > 0
+                        ? `${selectedDetail.absent} absent and ${selectedDetail.late} late recorded for this session.`
+                        : '100% punctual attendance recorded for this day.'}
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="p-6 rounded-2xl bg-surface-container-high/40 text-center space-y-2">
+                <span className="material-symbols-outlined text-3xl text-on-surface-variant">
+                  event_busy
+                </span>
+                <p className="text-sm font-semibold text-on-surface">
+                  No roll call recorded for this date
+                </p>
+                <p className="text-xs text-on-surface-variant">
+                  Click Edit Record to log or update attendance for {selectedDateKey}.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

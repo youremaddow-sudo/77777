@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — Fees &amp; Payments</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#d9e2ff",
+            "on-primary-fixed-variant": "#5c4300",
+            "on-secondary-container": "#a6b8e8",
+            "on-tertiary": "#3e2e00",
+            "surface-dim": "#021231",
+            "primary-fixed-dim": "#f1bf4f",
+            "primary": "#f2c050",
+            "background": "#021231",
+            "on-surface-variant": "#d2c5b0",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface-variant": "#263454",
+            "tertiary": "#eac35c",
+            "surface-bright": "#2a3959",
+            "on-secondary": "#1c2f57",
+            "on-tertiary-container": "#513d00",
+            "surface-container": "#0f1f3e",
+            "on-primary": "#402d00",
+            "on-tertiary-fixed": "#241a00",
+            "surface-tint": "#f1bf4f",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00",
+            "inverse-primary": "#795900",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#031a42",
+            "on-primary-fixed": "#261a00",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-tertiary-fixed-variant": "#594400",
+            "surface": "#021231",
+            "inverse-surface": "#d9e2ff",
+            "secondary": "#b4c6f7",
+            "on-error-container": "#ffdad6",
+            "outline": "#9b8f7c",
+            "surface-container-low": "#0a1a39",
+            "primary-fixed": "#ffdf9f",
+            "error": "#ffb4ab",
+            "primary-container": "#d4a537",
+            "inverse-on-surface": "#213050",
+            "surface-container-highest": "#263454",
+            "secondary-fixed": "#d9e2ff",
+            "tertiary-fixed": "#ffdf93",
+            "tertiary-container": "#cda844",
+            "outline-variant": "#4e4636",
+            "error-container": "#93000a",
+            "secondary-container": "#364872",
+            "surface-container-high": "#1b2949"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(4, 10, 24, 0.6);
+    }
+    .gold-glow-btn {
+      background: linear-gradient(135deg, #d4a537 0%, #f2c050 100%);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.28);
+    }
+    .gold-glow-btn:hover {
+      box-shadow: 0 0 28px rgba(242, 192, 80, 0.45);
+    }
+    .active-nav-pill {
+      background: rgba(212, 165, 55, 0.15);
+      border: 1px solid rgba(212, 165, 55, 0.45);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.22);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(2, 18, 49, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(212, 165, 55, 0.3);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 192, 80, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-hidden h-screen">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-xl">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center shrink-0">
+<img alt="Madrasa Institutional Crest" class="w-7 h-7 object-contain rounded-lg" data-alt="A refined luxury institutional crest emblem for Madrasa academy in warm metallic gold and deep navy blue, featuring minimal geometric Islamic-inspired arches and a scholarly book motif on a dark navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMN0t1NdJ0l1n5PdyZoEcElEH39ojPt3MMB0YEC5HhvfI3llsYN47GQyCvMHRij09grfNY81V--Zw6pxALXm-f_Td_nYRRjcJOMg-9fjOjvEVHtgs9y1r-IGfemYXNQayUPB_SZWzoOq2ou2EGlIcBcgxH91RO0WIEyc-Kvsz2bTILdnc33xgQl4_NlifKl7tdhTLQXkakZ2IRAkehZVeC3Z3k16zqLcJPUq7b15g"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tight">Madrasa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Academic Administration</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-lg text-label-lg">Students</span>
+</a>
+<a aria-current="page" class="active-nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-full text-primary dark:text-primary font-bold transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-lg text-label-lg">Fees &amp; Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg">Overdue</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+<span class="font-label-lg text-label-lg">Bus</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-label-lg text-label-lg">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Term Info -->
+<div class="px-3 py-3 rounded-xl bg-surface-container/60 border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-primary">ACADEMIC YEAR 2024–2025</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Term 2 • Week 11</p>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="ml-64 h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-30 flex items-center justify-between px-8 h-[72px] bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-md shrink-0">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Fees &amp; Payments</h1>
+<!-- Global Search -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-on-surface placeholder-on-surface-variant/70 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all" id="globalSearch" placeholder="Search receipt #, student, or grade..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- Language Switcher -->
+<div class="relative">
+<button class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" id="langToggleBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span class="font-label-md text-label-md" id="currentLangLabel">English</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-40 rounded-xl glass-card py-1.5 z-50" id="langDropdown">
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-primary hover:bg-surface-variant/50 transition-colors" data-lang="English" type="button">English</button>
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-on-surface hover:bg-surface-variant/50 transition-colors" data-lang="Soomaali" type="button">Soomaali</button>
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-on-surface hover:bg-surface-variant/50 transition-colors" data-lang="አማርኛ" type="button">አማርኛ</button>
+</div>
+</div>
+<!-- Theme Toggle -->
+<button aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative p-2.5 rounded-xl bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Administrator Avatar -->
+<div class="flex items-center gap-3 pl-2">
+<img alt="Administrator Profile Avatar" class="w-9 h-9 rounded-full object-cover border border-primary/40" data-alt="Professional studio portrait of a senior academic administrator in tailored dark navy attire, warm soft studio lighting, calm confident expression, deep navy background matching a luxury dark-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdhD9sG9tZEiJ_ik7DVXBcE60VQ_tLmxALGmxxfQ75GJoBxvJM3F8MNV70sxHz_1pGdFV7sbvYhrFtA1O1rE4gb2_7JTKHgf5FDnJzjzu4_M4Ml1ARfAe1vWiZhGC3YCEJjPfU_XKTrmyhooDXpTMsDD6ki9SIw4MZdwHrIoGhdq_aiDT_z013rHdlp69v1e-SRkVfyWBjdQkSlLOERPv_98H0sBRBKR4ZcrmqZhI"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col gap-6 p-8 overflow-hidden">
+<!-- Header Summary Card -->
+<section class="glass-card rounded-[24px] p-6 flex items-center justify-between gap-8 shrink-0">
+<div class="flex items-center gap-6">
+<div class="w-28 h-28 rounded-2xl bg-surface-container-lowest/80 border border-primary/20 flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrvWNJmt5QM6qM3oc0PBn9wSvhs-8D2pZ0jboFVe7URugutHR72aOzdwLzw2UDEHC20iksK6PsFSDojm2neHoGYKSMgC-MODcHZx8Xe7NBwz6IlmXZuiHAwqrzROKsrZfnYH3jYfBlSVQi3UHnk7qRtiVwSY4tL5Qk1QVHzdHAOn06MId5ZDWw0kK475XbgbI0mKSmFc1NGeS1OHNHDwzm8-wMIFMlDgirQQui-Bs"/>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-sm text-label-sm">MARCH 2025 COLLECTION</span>
+<span class="font-label-md text-label-md text-secondary">+12.4% vs last month</span>
+</div>
+<div class="flex items-baseline gap-4">
+<span class="font-display-lg text-display-lg text-on-surface">$48,250.00</span>
+<span class="font-body-md text-body-md text-on-surface-variant">of $54,000.00 monthly target</span>
+</div>
+<div class="flex items-center gap-6 mt-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Paid: <strong class="text-on-surface">312 students</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Partial: <strong class="text-on-surface">28 students</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Overdue: <strong class="text-error">14 students</strong></span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-3 shrink-0">
+<button class="gold-glow-btn px-6 py-3 rounded-full text-on-primary font-label-lg text-label-lg font-bold flex items-center gap-2 transition-all duration-200 active:scale-95" id="recordPaymentBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Record Payment</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface-variant">Last synced 2 mins ago</span>
+</div>
+</section>
+<!-- Controls Row -->
+<section class="flex items-center justify-between gap-4 shrink-0">
+<!-- Segmented Tabs -->
+<div aria-label="Payment Status Filter" class="inline-flex items-center p-1 rounded-full bg-surface-container-lowest/90 border border-outline-variant/30" role="tablist">
+<button class="status-tab px-5 py-2 rounded-full font-label-lg text-label-lg bg-primary-container/20 text-primary border border-primary/40 font-semibold transition-all" data-status="All" type="button">All</button>
+<button class="status-tab px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-status="Paid" type="button">Paid</button>
+<button class="status-tab px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-status="Partial" type="button">Partial</button>
+<button class="status-tab px-5 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all" data-status="Overdue" type="button">Overdue</button>
+</div>
+<!-- Fee Type Filter Dropdown -->
+<div class="flex items-center gap-3">
+<label class="font-label-md text-label-md text-on-surface-variant" for="feeTypeFilter">Fee Type:</label>
+<select class="px-4 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-on-surface font-label-lg text-label-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50" id="feeTypeFilter">
+<option value="All Types">All Types</option>
+<option value="Tuition">Tuition</option>
+<option value="School Bus">School Bus</option>
+<option value="Uniform &amp; Books">Uniform &amp; Books</option>
+</select>
+</div>
+</section>
+<!-- Glassmorphism Payments Table (Inner Scroll) -->
+<section class="glass-card rounded-[24px] flex-1 flex flex-col overflow-hidden min-h-0">
+<div class="overflow-y-auto custom-scrollbar flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 z-10 bg-surface-container-high/95 backdrop-blur-md">
+<tr class="border-b border-outline-variant/30">
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Receipt #</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Student Name</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Grade</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Fee Type</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Amount</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Method</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Date</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Receipt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="paymentsTableBody">
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="Tuition" data-status="Paid">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0841</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Abdirahman Hassan</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 8A</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Tuition</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$150.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Bank Transfer</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 14, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">Paid</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="School Bus" data-status="Paid">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0840</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Mekdes Tsegaye</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 5B</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">School Bus</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$45.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Card</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 14, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">Paid</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="Tuition" data-status="Partial">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0839</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Fartun Warsame</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 10A</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Tuition</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$90.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Cash</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 13, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-tertiary-container/20 border border-tertiary/30 text-tertiary font-label-md text-label-md">Partial</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="Uniform &amp; Books" data-status="Overdue">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0838</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Samuel Girma</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 7C</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Uniform &amp; Books</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$65.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Cash</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 01, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-error-container/40 border border-error/40 text-error font-label-md text-label-md">Overdue</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="Tuition" data-status="Paid">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0837</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Halima Mohamed</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 9B</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Tuition</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$150.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Bank Transfer</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 12, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">Paid</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="School Bus" data-status="Paid">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0836</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Dawit Bekele</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 4A</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">School Bus</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$45.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Card</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 11, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">Paid</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+<tr class="payment-row hover:bg-surface-bright/30 transition-colors" data-feetype="Tuition" data-status="Partial">
+<td class="py-4 px-6 font-label-lg text-label-lg text-primary">REC-2025-0835</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">Amina Yusuf</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Grade 6A</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Tuition</td>
+<td class="py-4 px-6 font-title-md text-title-md text-on-surface">$75.00</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Cash</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Mar 10, 2025</td>
+<td class="py-4 px-6"><span class="px-3 py-1 rounded-full bg-tertiary-container/20 border border-tertiary/30 text-tertiary font-label-md text-label-md">Partial</span></td>
+<td class="py-4 px-6 text-right">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 transition-colors" title="Print Receipt" type="button">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const statusTabs = document.querySelectorAll('.status-tab');
+    const feeTypeFilter = document.getElementById('feeTypeFilter');
+    const globalSearch = document.getElementById('globalSearch');
+    const rows = document.querySelectorAll('.payment-row');
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+
+    let activeStatus = 'All';
+
+    function filterTable() {
+      const feeType = feeTypeFilter.value;
+      const query = globalSearch.value.trim().toLowerCase();
+
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        const rowFeeType = row.getAttribute('data-feetype');
+        const rowText = row.textContent.toLowerCase();
+
+        const matchesStatus = activeStatus === 'All' || rowStatus === activeStatus;
+        const matchesFeeType = feeType === 'All Types' || rowFeeType === feeType;
+        const matchesSearch = !query || rowText.includes(query);
+
+        row.style.display = (matchesStatus && matchesFeeType && matchesSearch) ? '' : 'none';
+      });
+    }
+
+    statusTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeStatus = tab.getAttribute('data-status');
+        statusTabs.forEach(t => {
+          t.classList.remove('bg-primary-container/20', 'text-primary', 'border', 'border-primary/40', 'font-semibold');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary-container/20', 'text-primary', 'border', 'border-primary/40', 'font-semibold');
+        tab.classList.remove('text-on-surface-variant');
+        filterTable();
+      });
+    });
+
+    feeTypeFilter.addEventListener('change', filterTable);
+    globalSearch.addEventListener('input', filterTable);
+
+    langToggleBtn.addEventListener('click', () => {
+      langDropdown.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        currentLangLabel.textContent = opt.getAttribute('data-lang');
+        langDropdown.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langToggleBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+        langDropdown.classList.add('hidden');
+      }
+    });
+  </script>
+</body></html>

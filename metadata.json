@@ -1,0 +1,6 @@
+{
+  "name": "Madrasa — Academic & Teacher Portal",
+  "description": "Institutional academic administration, tuition ledger, school bus routing, and daily attendance roll call portal in English, Somali, and Amharic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa Teacher Portal — Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#261a00",
+            "outline": "#9b8f7c",
+            "secondary-container": "#364872",
+            "tertiary": "#eac35c",
+            "on-tertiary-fixed-variant": "#594400",
+            "inverse-primary": "#795900",
+            "surface": "#021231",
+            "on-background": "#d9e2ff",
+            "outline-variant": "#4e4636",
+            "on-secondary": "#1c2f57",
+            "surface-container-lowest": "#000d2a",
+            "primary": "#f2c050",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#34466f",
+            "surface-container-highest": "#263454",
+            "inverse-surface": "#d9e2ff",
+            "primary-fixed-dim": "#f1bf4f",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdf93",
+            "on-secondary-fixed": "#031a42",
+            "secondary": "#b4c6f7",
+            "secondary-fixed": "#d9e2ff",
+            "on-primary": "#402d00",
+            "surface-variant": "#263454",
+            "tertiary-container": "#cda844",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#2a3959",
+            "error": "#ffb4ab",
+            "surface-dim": "#021231",
+            "surface-tint": "#f1bf4f",
+            "background": "#021231",
+            "on-secondary-container": "#a6b8e8",
+            "surface-container-low": "#0a1a39",
+            "primary-container": "#d4a537",
+            "on-tertiary": "#3e2e00",
+            "primary-fixed": "#ffdf9f",
+            "on-primary-fixed-variant": "#5c4300",
+            "surface-container-high": "#1b2949",
+            "secondary-fixed-dim": "#b4c6f7",
+            "inverse-on-surface": "#213050",
+            "surface-container": "#0f1f3e",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-tertiary-container": "#513d00",
+            "on-tertiary-fixed": "#241a00",
+            "on-surface-variant": "#d2c5b0",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(4, 10, 24, 0.6);
+    }
+    .gold-glow-pill {
+      background: rgba(212, 165, 55, 0.15);
+      border: 1px solid rgba(212, 165, 55, 0.5);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.25);
+    }
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #d4a537 0%, #f2c050 100%);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.25);
+    }
+    .gold-gradient-btn:hover {
+      box-shadow: 0 0 28px rgba(212, 165, 55, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen overflow-x-hidden">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest dark:bg-surface-container-lowest shadow-2xl z-50">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+<img alt="Madrasa institutional emblem" class="w-6 h-6 object-contain rounded-lg" data-alt="A refined, minimalist gold and deep navy institutional emblem for Madrasa Academy featuring geometric Islamic star patterns and an open book motif, rendered in a sleek modern metallic finish with soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDac96t1PZTiqupA8ci6i6W3S6yYkHB3qIVCKo_zRryB3UTpzywkUeN-BORpNdBvuiIVZowCOduQifhJRve-mFHH93QdowbXKGn_axWxW0Ws3zgJNLqUljetO1z6MMk8M6MdEyEgnOK-3b3a3Na8qQys1ubkRdSi653r5McGPC8ht55BXIRE1e_QaLDLjFvmYjvB1_cp0unXvpmsbkAR57sV5FT-KSPumLrbOVN9FY"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary dark:text-primary tracking-tight">Madrasa</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Teacher Portal</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-lg text-label-lg">My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span class="font-label-lg text-label-lg">Take Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-label-lg text-label-lg">History</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-full gold-glow-pill text-primary dark:text-primary font-bold active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Status -->
+<div class="px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant/40">
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-1">Academic Term</div>
+<div class="font-body-md text-body-md text-on-surface">Spring Semester 2025</div>
+</div>
+</div>
+</aside>
+<!-- Fixed Top Bar -->
+<header class="fixed top-0 right-0 left-[260px] h-[72px] z-40 bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md shadow-lg">
+<div class="flex justify-between items-center w-full px-8 h-full">
+<!-- Left: Page Title & Global Search -->
+<div class="flex items-center gap-8">
+<h1 class="font-title-lg text-title-lg text-on-surface dark:text-on-surface font-bold tracking-tight">Settings</h1>
+<div class="relative w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search settings, preferences..." type="text"/>
+</div>
+</div>
+<!-- Right: Trailing Actions & Teacher Avatar -->
+<div class="flex items-center gap-3">
+<button aria-label="Switch Language" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</button>
+<button aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</button>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/40 mx-1"></div>
+<button class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-surface-container-high transition-all" type="button">
+<img alt="Teacher profile avatar" class="w-9 h-9 rounded-full object-cover border border-primary/50" data-alt="Warm, dignified studio portrait of an East African female senior educator wearing a neat navy and gold-trimmed hijab, soft studio lighting against a deep navy background, high-trust institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi_YajN1O9vLxlFqoAHMag2FB4n5w6-uAzU-bsZhwne_jj2WfJN3abVL1X8c_bBjeiYYcnFjAo9ya3MUewUnqvLET_hlj0M9Q9QQq_p3xuBwt-H_wA8WO7JU_DyUQyJz2QMGCUxE8fuumF5-DKvsxPItcyr1O9IA_Qpaes7cpz_SkFbdv3LlpcpK0qWMCjOnJ9OLid8Bmcl5cBn4uok6s8pwlLgk8015nmG8NJLy4"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-[72px] p-8 min-h-screen">
+<div class="max-w-6xl mx-auto space-y-6">
+<!-- Hero Header Card -->
+<section class="glass-card rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+<div class="max-w-xl z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary font-label-sm text-label-sm mb-4">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Portal Configuration</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Teacher Preferences &amp; Profile</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Customize language, theme, performance, and account details</p>
+</div>
+<div class="w-44 h-44 shrink-0 rounded-xl overflow-hidden border border-primary/20 bg-surface-container-lowest/60 flex items-center justify-center shadow-xl">
+<img alt="3D interlocking gold gears and toggle switch illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBWie3IXlAJkXjEylTIz5xEEE86iPeywPxWEzyqua7ds0IUrjHYnXnxQbjPbyDyhnGc9gXwfc7PfEmhNybNH0V9Pjb8pg4Wpdyy_R0YahRSB6fjGiIN81KKhszW_kiqdKjauzXpKdLcxa3vwNlkmkKKi8zCryusl3EMcYgJ_Vv1BS09fODYdZxCofM8tkzejcKDOU60HbVL8pJEKIiCuDkCYsctxZhIXkfxImcgIJ8"/>
+</div>
+</section>
+<!-- Two-Column Glassmorphic Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Preferences Card -->
+<section class="lg:col-span-6 glass-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+<div>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">sliders</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Preferences</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Regional, visual, and performance settings</p>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Language Selector Segmented Control -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2.5">Language Selector</label>
+<div aria-label="Language Selector" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-surface-container-lowest border border-outline-variant/40" role="group">
+<button class="lang-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg gold-gradient-btn text-on-primary font-bold transition-all" data-lang="English" type="button">English</button>
+<button class="lang-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-lang="Soomaali" type="button">Soomaali</button>
+<button class="lang-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-lang="አማርኛ" type="button">አማርኛ</button>
+</div>
+</div>
+<!-- Theme Mode Toggle -->
+<div class="pt-4 border-t border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Theme Mode</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Select interface appearance</div>
+</div>
+<div aria-label="Theme Mode" class="inline-flex p-1 rounded-full bg-surface-container-lowest border border-outline-variant/40" role="group">
+<button class="theme-btn flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-theme="light" type="button">
+<span class="material-symbols-outlined text-[16px]">light_mode</span>
+<span>Light</span>
+</button>
+<button class="theme-btn flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label-md text-label-md gold-gradient-btn text-on-primary font-bold transition-all" data-theme="dark" type="button">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+<span>Dark</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Lite Mode Toggle Switch -->
+<div class="pt-4 border-t border-outline-variant/30">
+<div class="flex items-center justify-between gap-4">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Lite Mode</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Reduce glassmorphism &amp; heavy animations for older devices</div>
+</div>
+<button aria-checked="false" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-outline-variant/60 bg-surface-container-lowest transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" id="liteModeToggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-1 translate-y-0.5 rounded-full bg-on-surface-variant shadow transition duration-200" id="liteModeKnob"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Settings sync automatically across devices</span>
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">cloud_done</span>
+<span>Synced</span>
+</span>
+</div>
+</section>
+<!-- Right Column: Teacher Profile Card -->
+<section class="lg:col-span-6 glass-card rounded-xl p-6 flex flex-col justify-between space-y-6">
+<div>
+<div class="flex items-center gap-4 mb-6">
+<img alt="Ustadha Amina Yusuf" class="w-16 h-16 rounded-full object-cover border-2 border-primary shadow-lg" data-alt="Warm, dignified studio portrait of an East African female senior educator wearing a neat navy and gold-trimmed hijab, soft studio lighting against a deep navy background, high-trust institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_qyoOolnMz0DNwwS1ZwxtYh66injp6a2feHrBo0Pf_MkPf2Ue_uK--R1GKOGzjlbZRXBjZXpBGa6kJEHSCWkGgWJ_9OTlzaDfuWz-wL64Ypi2KBc-_FfZxmCITvbkdw6-vbTv1RN8oJ9ZBHSWPCA6kmEbMeYVvxlbEUNkf2MP_IYMLHmSB0UQJG8Ixtwx-ZMxkZseNtbMDlG6149_RH_7m3hZ-mHSVVkY52VIFyE"/>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ustadha Amina Yusuf</h3>
+<div class="inline-flex items-center gap-1.5 mt-1 px-3 py-0.5 rounded-full bg-primary/15 border border-primary/30 text-primary font-label-md text-label-md">
+<span>Senior Teacher • Grades 1–7</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="teacherEmail">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2">mail</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl pl-10 pr-4 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="teacherEmail" type="email" value="amina.yusuf@madrasa.edu"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="teacherPhone">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2">call</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl pl-10 pr-4 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="teacherPhone" type="tel" value="+251 91 234 5678"/>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-3">
+<button class="gold-gradient-btn text-on-primary font-label-lg text-label-lg font-bold px-6 py-2.5 rounded-full inline-flex items-center gap-2 active:scale-95 transition-all" id="saveChangesBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Save Changes</span>
+</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-lowest/60 border border-primary/40 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high active:scale-95 transition-all inline-flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Log Out</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+    // Language segmented control
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.className = 'lang-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+        });
+        btn.className = 'lang-btn py-2.5 px-3 rounded-lg font-label-lg text-label-lg gold-gradient-btn text-on-primary font-bold transition-all';
+      });
+    });
+
+    // Theme mode toggle
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.className = 'theme-btn flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+        });
+        btn.className = 'theme-btn flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label-md text-label-md gold-gradient-btn text-on-primary font-bold transition-all';
+      });
+    });
+
+    // Lite mode switch
+    const liteToggle = document.getElementById('liteModeToggle');
+    const liteKnob = document.getElementById('liteModeKnob');
+    let liteEnabled = false;
+    liteToggle.addEventListener('click', () => {
+      liteEnabled = !liteEnabled;
+      liteToggle.setAttribute('aria-checked', String(liteEnabled));
+      if (liteEnabled) {
+        liteToggle.classList.remove('bg-surface-container-lowest');
+        liteToggle.classList.add('bg-primary');
+        liteKnob.classList.remove('translate-x-1', 'bg-on-surface-variant');
+        liteKnob.classList.add('translate-x-6', 'bg-on-primary');
+      } else {
+        liteToggle.classList.add('bg-surface-container-lowest');
+        liteToggle.classList.remove('bg-primary');
+        liteKnob.classList.add('translate-x-1', 'bg-on-surface-variant');
+        liteKnob.classList.remove('translate-x-6', 'bg-on-primary');
+      }
+    });
+
+    // Save Changes feedback
+    const saveBtn = document.getElementById('saveChangesBtn');
+    saveBtn.addEventListener('click', () => {
+      const originalHTML = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>Saved</span>';
+      setTimeout(() => {
+        saveBtn.innerHTML = originalHTML;
+      }, 1800);
+    });
+  </script>
+</body></html>

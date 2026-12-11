@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa Teacher Portal — Take Attendance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#261a00",
+            "outline": "#9b8f7c",
+            "secondary-container": "#364872",
+            "tertiary": "#eac35c",
+            "on-tertiary-fixed-variant": "#594400",
+            "inverse-primary": "#795900",
+            "surface": "#021231",
+            "on-background": "#d9e2ff",
+            "outline-variant": "#4e4636",
+            "on-secondary": "#1c2f57",
+            "surface-container-lowest": "#000d2a",
+            "primary": "#f2c050",
+            "on-error": "#690005",
+            "on-secondary-fixed-variant": "#34466f",
+            "surface-container-highest": "#263454",
+            "inverse-surface": "#d9e2ff",
+            "primary-fixed-dim": "#f1bf4f",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#ffdf93",
+            "on-secondary-fixed": "#031a42",
+            "secondary": "#b4c6f7",
+            "secondary-fixed": "#d9e2ff",
+            "on-primary": "#402d00",
+            "surface-variant": "#263454",
+            "tertiary-container": "#cda844",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#2a3959",
+            "error": "#ffb4ab",
+            "surface-dim": "#021231",
+            "surface-tint": "#f1bf4f",
+            "background": "#021231",
+            "on-secondary-container": "#a6b8e8",
+            "surface-container-low": "#0a1a39",
+            "primary-container": "#d4a537",
+            "on-tertiary": "#3e2e00",
+            "primary-fixed": "#ffdf9f",
+            "on-primary-fixed-variant": "#5c4300",
+            "surface-container-high": "#1b2949",
+            "secondary-fixed-dim": "#b4c6f7",
+            "inverse-on-surface": "#213050",
+            "surface-container": "#0f1f3e",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-tertiary-container": "#513d00",
+            "on-tertiary-fixed": "#241a00",
+            "on-surface-variant": "#d2c5b0",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(212, 165, 55, 0.28);
+    }
+    .gold-glow-strong {
+      box-shadow: 0 0 28px rgba(242, 192, 80, 0.35);
+    }
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(4, 10, 24, 0.6);
+    }
+    .status-emerald-text {
+      color: #34d399;
+    }
+    .status-emerald-bg {
+      background-color: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #34d399;
+    }
+    .status-gold-bg {
+      background-color: rgba(212, 165, 55, 0.16);
+      border-color: rgba(242, 192, 80, 0.55);
+      color: #f2c050;
+    }
+    .status-red-bg {
+      background-color: rgba(255, 180, 171, 0.14);
+      border-color: rgba(255, 180, 171, 0.45);
+      color: #ffb4ab;
+    }
+    /* Custom subtle scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0, 13, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(210, 197, 176, 0.2);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 192, 80, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-lowest dark:bg-surface-container-lowest shadow-2xl z-50">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Navigation -->
+<div>
+<!-- Institutional Header -->
+<div class="flex items-center gap-3 px-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-tertiary flex items-center justify-center shadow-lg gold-glow shrink-0">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">mosque</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary tracking-tight">Madrasa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Teacher Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>My Classes</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg bg-gradient-to-r from-primary-container to-tertiary text-on-primary font-bold gold-glow active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span>Take Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Term Card -->
+<div class="px-3 py-4 rounded-xl bg-surface-container/60 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">Academic Term</span>
+<span class="w-2 h-2 rounded-full bg-primary gold-glow"></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Fall Semester 2025</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">Week 11 of 16</p>
+</div>
+</div>
+</aside>
+<!-- Fixed Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-[260px] h-[72px] z-40 bg-surface-container/65 dark:bg-surface-container/65 backdrop-blur-md shadow-lg">
+<div class="flex justify-between items-center w-full px-8 h-full">
+<!-- Left: Page Title & Global Search -->
+<div class="flex items-center gap-8">
+<h1 class="font-title-lg text-title-lg text-on-surface dark:text-on-surface font-bold tracking-tight">Take Attendance</h1>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search students, classes, or IDs..." type="text"/>
+</div>
+</div>
+<!-- Right: Trailing Icon Actions & Teacher Avatar -->
+<div class="flex items-center gap-3">
+<button aria-label="Switch Language" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">translate</span>
+</button>
+<button aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</button>
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/40 mx-1"></div>
+<button class="flex items-center gap-3 pl-1 pr-2 py-1 rounded-full hover:bg-surface-container-high transition-all" type="button">
+<img alt="Teacher profile avatar" class="w-9 h-9 rounded-full object-cover border border-primary/50" data-alt="A dignified studio portrait of an academic educator in smart navy attire, warm soft lighting, deep navy background, luxury institutional aesthetic with subtle gold highlights, high-resolution realistic photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARes1qVbIfvTbRCGeSQdmW8RpVqSwOMXjp9SaYqDLmXFHPnd9fyXYHqxGVs37VGZVgzZtRwBJMFDBiHkNFqV-BeliofN38IEgTSyYb6NWB_Hk67sQ3egHMSWAdj9Lxxk9FQjDNdTPOJ9ycus4XL8QT6Nkuuh4jbLurPoQmAxGv-cIvKg8kiHtw4uFDYhPLnrEGOmR-aF79eBpXNLZpMxlpR284FOnD0qagoL3pd3w"/>
+<div class="text-left hidden xl:block">
+<p class="font-label-lg text-label-lg text-on-surface leading-none">Ustadh Ibrahim</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">Lead Instructor</p>
+</div>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-[72px] pb-28 px-8 min-h-screen">
+<div class="max-w-[1120px] mx-auto pt-6 space-y-6">
+<!-- Header Card -->
+<section class="glass-card rounded-xl p-6 relative overflow-hidden">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<!-- Left: 3D Illustration + Class & Date Info -->
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-xl bg-surface-container-lowest/70 border border-primary/20 flex items-center justify-center shrink-0 overflow-hidden shadow-lg">
+<img alt="3D navy clipboard and gold pencil illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtlEz-k4m5Ircd7eeDjlVgCqGm5_hu62sUVv0NbcbAzkrFSVt5UME0f2pkIGNSALlW1-1cIH-GefpK5JriNCDLkJeWgo_ArYn6G86gEis6ryhTi6xanr-XBy_rzY1-ATH2FybZyvE8tX3-kCz0DGxYl6nJ-b1RLEJVugS8qFdJLuuWivDwj7wL3ACsfli0orn1zHbweZNVE0R817_3uuidExSphy78_tn8z_binJQ"/>
+</div>
+<div class="space-y-2.5">
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/15 border border-primary/40 text-primary font-label-lg text-label-lg hover:bg-primary-container/25 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">class</span>
+<span>Grade 3 • Section B (46 Students)</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high/70 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span>Today, Nov 14, 2025</span>
+</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Morning Roll Call — Tajweed &amp; Hifz</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Select attendance status for each student below. Changes are staged until saved.</p>
+</div>
+</div>
+</div>
+<!-- Right: Live Progress & Counters -->
+<div class="lg:w-[380px] bg-surface-container-lowest/60 rounded-xl p-4 border border-outline-variant/30 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Session Progress</span>
+<span class="font-label-lg text-label-lg text-primary font-semibold" id="progress-text">38 / 46 Marked (83%)</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary rounded-full transition-all duration-300 gold-glow" id="progress-bar" style="width: 83%;"></div>
+</div>
+<!-- Live Counters -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<div class="px-3 py-2 rounded-lg bg-surface-container/80 border border-outline-variant/20 text-center">
+<p class="font-title-md text-title-md status-emerald-text font-bold" id="count-present">34</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Present</p>
+</div>
+<div class="px-3 py-2 rounded-lg bg-surface-container/80 border border-outline-variant/20 text-center">
+<p class="font-title-md text-title-md text-primary font-bold" id="count-late">2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Late</p>
+</div>
+<div class="px-3 py-2 rounded-lg bg-surface-container/80 border border-outline-variant/20 text-center">
+<p class="font-title-md text-title-md text-error font-bold" id="count-absent">2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Absent</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Scrollable Student List Card -->
+<section class="glass-card rounded-xl overflow-hidden">
+<!-- List Header -->
+<div class="px-6 py-4 bg-surface-container-lowest/40 border-b border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-title-md text-title-md text-on-surface">Student Roster</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Showing 6 of 46</span>
+</div>
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+<span>Tap a status button to update</span>
+</div>
+</div>
+<!-- 6 Visible Student Rows -->
+<div class="divide-y divide-outline-variant/25 max-h-[520px] overflow-y-auto custom-scrollbar" id="student-list">
+<!-- Row 1: Abdirahman Hassan -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="present">
+<div class="flex items-center gap-4">
+<img alt="Abdirahman Hassan" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young male student wearing a neat navy school uniform, warm studio lighting, deep navy background, clean modern institutional photography with subtle gold rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNJP6Lfx8mdJLejbHV92BAHg324oXyZCjjUSM_k4gQdWmv1OoLELoc0pG8a3JbjAljtVlTBs7qetzUN1M85u_BtcITjielfXSjZY7HpjyTys4R6g2T7CvQoQyPTJsvMu95HZGq-L_Q593V-WQjCecl4gsi9qvvVqxr1KS228-jFPJFwaI2jGzjiDrodfZ3-p50AeJQCkbYQp2S7-noIYLvKuetFwFJmFcqIlWO5JU"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Abdirahman Hassan</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3041 • Hifz Group A</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border font-label-lg text-label-lg transition-all active:scale-95 status-emerald-bg font-semibold" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+<!-- Row 2: Mekdes Tsegaye -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="present">
+<div class="flex items-center gap-4">
+<img alt="Mekdes Tsegaye" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young female student in a crisp navy blazer and white collar, soft studio lighting, deep navy background, luxury academic aesthetic with subtle warm gold highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI-raV5uWt07JhLUNFf4MTgtqv9FJ53Y0_ZNcB8rtficETX0xhdqnarQQl2HDIKDdP-1cAfJ5bIoKz3ubx7lz-jIVHe1UcyLWTXt1cnW0lAnJJaWqnd7qvi826YiJCDZeCQ8RdQoYYByLPoXi7es-S-XIn6G-Awqhj39NLDls3vwoNY5YcGCjzUwrdY9y7JkkeQatvI5Ed2LmO-cgX_KxNEUx3qKwqMk-tCZejKfE"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Mekdes Tsegaye</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3042 • Hifz Group A</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border font-label-lg text-label-lg transition-all active:scale-95 status-emerald-bg font-semibold" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+<!-- Row 3: Fartun Warsame -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="late">
+<div class="flex items-center gap-4">
+<img alt="Fartun Warsame" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young female student wearing a neat navy hijab and school uniform, warm studio lighting, deep navy background, serene institutional portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKyyGq3vC_sq4AwWOP2IjFVinH9kj3ev7lWzQVutw2GAd2QMMkmmKIFQkdIPS7fY7dQEmEjN6a4FIOXwlxHeLAhG4lsGQBbczBxHXTCGPliK_uN_E9rZMFiBKnTC64DQzP2ItnepIkBBx_yT3LxsOshuv_JuQDEz_9vaZghnA3R_1_4_L1T-p9hPSBqpZB17OvP6yMg1G8rKdkl2KizeLVDW_sMH0HQr0EQMZULdY"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Fartun Warsame</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3043 • Hifz Group B</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border font-label-lg text-label-lg transition-all active:scale-95 status-gold-bg font-semibold" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+<!-- Row 4: Dawit Bekele -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="present">
+<div class="flex items-center gap-4">
+<img alt="Dawit Bekele" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young male student in a tailored navy school uniform, soft studio lighting, deep navy background, modern luxury academic photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2waw6dA5q3aex3oSK-YRpk8Minz_1Wm_eQk2T7tNddBn0pQ9EGhU4sbBZ9MCA8kv0FY5U-gTTiWVV-MxuiY2anTw5x3YDsqCj5jJ7bBtKpvjdyEOqZ-MENEwiEFsiq2uZu6FwEDKhP4ZfNrMc06iZ9QJtEQps6sdWEXCE1HEkF383gOlVpiBS-R6vA-RI8FaljyTniVRlSC3YshM5UbBKMCU6pZHAUVV9FqxEhjc"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Dawit Bekele</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3044 • Hifz Group B</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border font-label-lg text-label-lg transition-all active:scale-95 status-emerald-bg font-semibold" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+<!-- Row 5: Yasmin Farah -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="absent">
+<div class="flex items-center gap-4">
+<img alt="Yasmin Farah" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young female student wearing a navy headscarf and academic blazer, soft studio lighting, deep navy background, refined institutional portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeIQG7iyFlbvqqgKhEgzQol71aAOq2AmBCQPiSX49AnUrYSF__CPKrhyRykaITekXydveXXQdLqoxjsFxdQQe0aQdUxHkwzlPd-JoXL6Q_Mi4BYtMQmkY8SxG1gKnC9mCxaRD2nHGgUfIkv9CvSrT7RxQy9QMOuPSnB-KP9x5qTfOZamKGHreguTYQGK1aHvEc6xWSuIU6-4Vwzk8njq1KbRMj-uCOVUh1z_gQRS0"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Yasmin Farah</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3045 • Hifz Group A</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border font-label-lg text-label-lg transition-all active:scale-95 status-red-bg font-semibold" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+<!-- Row 6: Bereket Tesfaye -->
+<div class="student-row px-6 py-4 flex items-center justify-between hover:bg-surface-bright/20 transition-colors" data-status="unmarked">
+<div class="flex items-center gap-4">
+<img alt="Bereket Tesfaye" class="w-11 h-11 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of a young male student wearing a neat dark navy sweater and collared shirt, warm studio lighting, deep navy background, clean modern school portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA53Ofp8fasxCKDEngbnmOM9CAKnh9oJrgNHNYbuLc2z164kYpwmpi5SsIuiXILJbjjUDANMk-JG9eGsZ_SLu_oaAMTPomorDZphJqSGPv4vwS3J_Z9etyiSUNkQuk43txFfWMAxdLjMmzLjJbq_5__P95XWjXm2gm4goVTBLkAMKx30pwDRS-2leShtCzz7-NZCfopcaGmy-QGj4ysvt50_Y9bx16AQQO3DEMOCno"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Bereket Tesfaye</p>
+<p class="font-label-md text-label-md text-on-surface-variant">ID: MDR-3046 • Hifz Group B</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="present" type="button">Present</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="late" type="button">Late</button>
+<button class="status-btn px-5 py-2.5 rounded-full border border-outline-variant/40 bg-surface-container-lowest/50 text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all active:scale-95" data-action="absent" type="button">Absent</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<footer class="fixed bottom-0 left-[260px] right-0 z-40 bg-surface-container/80 backdrop-blur-md shadow-2xl border-t border-outline-variant/30">
+<div class="max-w-[1120px] mx-auto px-8 py-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span>All attendance records are encrypted &amp; synced with Madrasa Registrar</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high/70 border border-primary/30 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest transition-all active:scale-95" id="mark-remaining-btn" type="button">
+          Mark Remaining Present
+        </button>
+<button class="px-7 py-2.5 rounded-full bg-gradient-to-r from-primary-container to-tertiary text-on-primary font-label-lg text-label-lg font-bold gold-glow-strong hover:brightness-110 transition-all active:scale-95 flex items-center gap-2" id="save-attendance-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save Attendance</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const inactiveClasses = ['border-outline-variant/40', 'bg-surface-container-lowest/50', 'text-on-surface-variant', 'hover:text-on-surface'];
+      const activeMap = {
+        present: ['status-emerald-bg', 'font-semibold'],
+        late: ['status-gold-bg', 'font-semibold'],
+        absent: ['status-red-bg', 'font-semibold']
+      };
+
+      // Base counts for the remaining 40 students not shown in the 6-row preview
+      const baseCounts = { present: 31, late: 1, absent: 1, total: 46 };
+
+      function updateRowUI(row, status) {
+        row.dataset.status = status;
+        const buttons = row.querySelectorAll('.status-btn');
+        buttons.forEach(btn => {
+          const action = btn.dataset.action;
+          btn.classList.remove('status-emerald-bg', 'status-gold-bg', 'status-red-bg', 'font-semibold');
+          inactiveClasses.forEach(c => btn.classList.add(c));
+          if (action === status && activeMap[action]) {
+            inactiveClasses.forEach(c => btn.classList.remove(c));
+            activeMap[action].forEach(c => btn.classList.add(c));
+          }
+        });
+      }
+
+      function recalculateCounters() {
+        let p = baseCounts.present;
+        let l = baseCounts.late;
+        let a = baseCounts.absent;
+
+        document.querySelectorAll('.student-row').forEach(row => {
+          const s = row.dataset.status;
+          if (s === 'present') p++;
+          else if (s === 'late') l++;
+          else if (s === 'absent') a++;
+        });
+
+        const marked = p + l + a;
+        const pct = Math.round((marked / baseCounts.total) * 100);
+
+        document.getElementById('count-present').textContent = p;
+        document.getElementById('count-late').textContent = l;
+        document.getElementById('count-absent').textContent = a;
+        document.getElementById('progress-text').textContent = `${marked} / ${baseCounts.total} Marked (${pct}%)`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      }
+
+      document.querySelectorAll('.student-row .status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.student-row');
+          updateRowUI(row, btn.dataset.action);
+          recalculateCounters();
+        });
+      });
+
+      document.getElementById('mark-remaining-btn').addEventListener('click', () => {
+        document.querySelectorAll('.student-row').forEach(row => {
+          if (row.dataset.status === 'unmarked') {
+            updateRowUI(row, 'present');
+          }
+        });
+        recalculateCounters();
+      });
+
+      document.getElementById('save-attendance-btn').addEventListener('click', function () {
+        const originalHTML = this.innerHTML;
+        this.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span><span>Attendance Saved</span>';
+        setTimeout(() => {
+          this.innerHTML = originalHTML;
+        }, 2000);
+      });
+    })();
+  </script>
+</body></html>

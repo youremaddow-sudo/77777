@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — School Bus &amp; Routes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#9b8f7c",
+            "tertiary": "#eac35c",
+            "outline-variant": "#4e4636",
+            "on-primary": "#402d00",
+            "primary-fixed-dim": "#f1bf4f",
+            "surface-tint": "#f1bf4f",
+            "on-tertiary": "#3e2e00",
+            "primary-fixed": "#ffdf9f",
+            "tertiary-fixed": "#ffdf93",
+            "surface-bright": "#2a3959",
+            "on-surface": "#d9e2ff",
+            "on-tertiary-fixed-variant": "#594400",
+            "on-background": "#d9e2ff",
+            "surface-container": "#0f1f3e",
+            "inverse-primary": "#795900",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#513d00",
+            "tertiary-container": "#cda844",
+            "on-primary-fixed": "#261a00",
+            "on-primary-fixed-variant": "#5c4300",
+            "inverse-surface": "#d9e2ff",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "surface-container-high": "#1b2949",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface": "#021231",
+            "on-secondary-container": "#a6b8e8",
+            "primary-container": "#d4a537",
+            "secondary-container": "#364872",
+            "secondary-fixed": "#d9e2ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#263454",
+            "background": "#021231",
+            "inverse-on-surface": "#213050",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#0a1a39",
+            "surface-variant": "#263454",
+            "surface-dim": "#021231",
+            "on-tertiary-fixed": "#241a00",
+            "error-container": "#93000a",
+            "secondary": "#b4c6f7",
+            "on-secondary-fixed": "#031a42",
+            "primary": "#f2c050",
+            "on-secondary": "#1c2f57",
+            "on-primary-container": "#533c00",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-surface-variant": "#d2c5b0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "headline-lg-mobile": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom subtle scrollbar for inner roster table */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(210, 197, 176, 0.18);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 192, 80, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen overflow-hidden flex select-none">
+<!-- Fixed Left SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-xl">
+<div class="flex flex-col gap-6">
+<!-- Institutional Crest & Brand -->
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center shadow-[0_0_18px_rgba(212,165,55,0.3)] shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary leading-tight">Madrasa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Academic Administration</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-lg text-label-lg">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-lg text-label-lg">Fees &amp; Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg">Overdue</span>
+</a>
+<!-- Active: Bus in glowing gold pill -->
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-full bg-primary/15 border border-primary/50 text-primary dark:text-primary font-bold shadow-[0_0_20px_rgba(242,192,80,0.25)] transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+<span class="font-label-lg text-label-lg font-bold">Bus</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-label-lg text-label-lg">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Institutional Status -->
+<div class="p-3 rounded-2xl bg-surface-container/60 border border-on-surface/10 flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(242,192,80,0.8)]"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Term 2 • 2025/26</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fleet GPS Online</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden ml-64">
+<!-- Sticky TopNavBar -->
+<header class="sticky top-0 w-full z-30 flex items-center justify-between px-8 h-18 py-3 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-md shrink-0">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-surface dark:text-on-surface">Bus</h1>
+<!-- Global Search -->
+<div class="relative w-80 hidden md:block">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full bg-surface-container-lowest/90 border border-on-surface/10 rounded-full pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all" placeholder="Search students, routes, or stops..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- Language Switcher: English / Somali / Amharic -->
+<div class="relative flex items-center bg-surface-container-lowest/80 border border-on-surface/10 rounded-full px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">translate</span>
+<select aria-label="Language Switcher" class="bg-transparent border-none text-on-surface font-label-md text-label-md focus:ring-0 py-0 pl-0 pr-5 cursor-pointer">
+<option class="bg-surface-container-lowest text-on-surface" value="en">English</option>
+<option class="bg-surface-container-lowest text-on-surface" value="so">Somali</option>
+<option class="bg-surface-container-lowest text-on-surface" value="am">Amharic</option>
+</select>
+</div>
+<!-- Dark Mode Toggle -->
+<button aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Admin Avatar -->
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Administrator Profile Avatar" class="w-9 h-9 rounded-full object-cover border border-primary/40" data-alt="A refined portrait of a senior academic administrator in a tailored dark navy suit, warm studio lighting against a deep navy background, calm authoritative expression, luxury corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYfrgAdq7UdPQ4w5LZHithY_jYD-Mq0DYxsKE-coiq-YBMTL57ANhjqVF1dTm_3cvSmYiiPdn-MNM0R19ZTc-Pa_HPDXZArqf1KN-3beXbUO-vdAdO6zfHbsVH1yCKmF7XgJbDupQ_d2ygM_UOUoxf04Wim4sATKodvmR8sRB_urO-BNm1l7_SczMLfbps-1gg-429QT7orCteTQW3u1wusPdr-Xed9hNFR9f85SA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (No full-page scroll, inner list scrolls) -->
+<main class="flex-1 flex flex-col gap-5 p-8 overflow-hidden">
+<!-- Header Card -->
+<section class="rounded-[24px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex items-center justify-between shrink-0 shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)]">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-2xl overflow-hidden bg-surface-container-lowest/80 border border-primary/20 shrink-0 shadow-lg">
+<img alt="3D glossy illustration of a sleek modern yellow and gold school bus" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzjfxHMRd1ja_tbkeJnzgXLBCXjJbz5DuJ__ILOTW7I5RhEpSrMPlL9-k_UDnRmi1sm_GM4ec2SY-jU86aP39a0mmTCF4x7hO0K2PliiQHpaNXwLyt15JeezFEK_THw9TZg3CIjl3xJmCAcRu2NbeoH_25Doa5WqViKYDxFZCxS-iXak9HNqFUwIjk-1h6qtCq4Q1gX5GjEwqJ1jXSIY7hvl2qttIOYksvo1PhVSI"/>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">School Bus &amp; Routes</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">4 Active Routes • 148 Enrolled Riders</p>
+</div>
+</div>
+<button class="rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg font-bold px-6 py-3 flex items-center gap-2 shadow-[0_0_20px_rgba(212,165,55,0.25)] hover:shadow-[0_0_28px_rgba(212,165,55,0.45)] transition-all duration-200 active:scale-95 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Add Student to Route</span>
+</button>
+</section>
+<!-- Top Row: 4 Route Cards -->
+<section aria-label="Active Bus Routes" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 shrink-0">
+<!-- Route A (Selected with gold border glow) -->
+<button class="route-card text-left rounded-[24px] bg-surface-container-high/75 backdrop-blur-md border border-primary p-5 flex flex-col gap-3 shadow-[0_0_24px_rgba(242,192,80,0.2)] transition-all duration-200 hover:-translate-y-0.5" id="card-A" onclick="selectRoute('A')" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-title-md text-title-md text-primary">Route A - North District</span>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Driver: Ibrahim Hassan</span>
+</div>
+<div class="flex items-center justify-between w-full pt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">42 students</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm">38 Paid</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/30 font-label-sm text-label-sm">4 Unpaid</span>
+</div>
+</div>
+</button>
+<!-- Route B -->
+<button class="route-card text-left rounded-[24px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col gap-3 shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)] transition-all duration-200 hover:border-primary/40 hover:-translate-y-0.5" id="card-B" onclick="selectRoute('B')" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-title-md text-title-md text-on-surface">Route B - Bole &amp; Airport</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">directions_bus</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Driver: Dawit Alemu</span>
+</div>
+<div class="flex items-center justify-between w-full pt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">38 students</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm">35 Paid</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/30 font-label-sm text-label-sm">3 Unpaid</span>
+</div>
+</div>
+</button>
+<!-- Route C -->
+<button class="route-card text-left rounded-[24px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col gap-3 shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)] transition-all duration-200 hover:border-primary/40 hover:-translate-y-0.5" id="card-C" onclick="selectRoute('C')" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-title-md text-title-md text-on-surface">Route C - Old Town</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">directions_bus</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Driver: Yusuf Mohamed</span>
+</div>
+<div class="flex items-center justify-between w-full pt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">36 students</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm">31 Paid</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/30 font-label-sm text-label-sm">5 Unpaid</span>
+</div>
+</div>
+</button>
+<!-- Route D -->
+<button class="route-card text-left rounded-[24px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 p-5 flex flex-col gap-3 shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)] transition-all duration-200 hover:border-primary/40 hover:-translate-y-0.5" id="card-D" onclick="selectRoute('D')" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-title-md text-title-md text-on-surface">Route D - East Suburb</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">directions_bus</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Driver: Samuel Girma</span>
+</div>
+<div class="flex items-center justify-between w-full pt-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">32 students</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-sm text-label-sm">30 Paid</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/60 text-error border border-error/30 font-label-sm text-label-sm">2 Unpaid</span>
+</div>
+</div>
+</button>
+</section>
+<!-- Route Detail Panel (Inner List Scrolls) -->
+<section class="flex-1 min-h-0 flex flex-col rounded-[24px] bg-surface-container/65 backdrop-blur-md border border-on-surface/10 shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)] overflow-hidden">
+<!-- Panel Header -->
+<div class="px-6 py-4 border-b border-on-surface/10 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="route-detail-title">Route A — North District</h3>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md">Bus #MD-104</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing enrolled riders</span>
+</div>
+</div>
+<!-- Scrollable Table Container -->
+<div class="flex-1 overflow-y-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 bg-surface-container-high/95 backdrop-blur-md z-10 border-b border-on-surface/10">
+<tr>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Student Name &amp; Grade</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Stop Location</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Bus Fee Status</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Guardian Phone</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-on-surface/10" id="roster-body">
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Abdirahman Hassan</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 8A</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Shiro Meda Gate 2</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-md text-label-md">Paid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 234 5678</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-highest/80 border border-on-surface/15 text-on-surface font-label-md text-label-md hover:border-primary/50 hover:text-primary transition-all" type="button">Manage</button>
+</td>
+</tr>
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Mekdes Tsegaye</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 6B</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Sidist Kilo Plaza</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-md text-label-md">Paid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 876 5432</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-highest/80 border border-on-surface/15 text-on-surface font-label-md text-label-md hover:border-primary/50 hover:text-primary transition-all" type="button">Manage</button>
+</td>
+</tr>
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Fartun Warsame</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 10A</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">French Embassy Road</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container/60 text-error border border-error/30 font-label-md text-label-md">Unpaid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 92 345 6789</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all" type="button">Collect Fee</button>
+</td>
+</tr>
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Dawit Bekele</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 7C</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Ferensay Legasion</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-md text-label-md">Paid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 456 7890</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-highest/80 border border-on-surface/15 text-on-surface font-label-md text-label-md hover:border-primary/50 hover:text-primary transition-all" type="button">Manage</button>
+</td>
+</tr>
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Yasmin Farah</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 9B</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Minilik Hospital Junction</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-label-md text-label-md">Paid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 93 112 2334</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-highest/80 border border-on-surface/15 text-on-surface font-label-md text-label-md hover:border-primary/50 hover:text-primary transition-all" type="button">Manage</button>
+</td>
+</tr>
+<tr class="hover:bg-on-surface/5 transition-colors">
+<td class="py-4 px-6">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Bereket Tesfaye</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Grade 5A</span>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Entoto Park Entrance</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container/60 text-error border border-error/30 font-label-md text-label-md">Unpaid</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 998 7766</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all" type="button">Collect Fee</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const routeTitles = {
+      A: 'Route A — North District',
+      B: 'Route B — Bole & Airport',
+      C: 'Route C — Old Town',
+      D: 'Route D — East Suburb'
+    };
+
+    function selectRoute(routeKey) {
+      document.querySelectorAll('.route-card').forEach(card => {
+        card.classList.remove('border-primary', 'bg-surface-container-high/75', 'shadow-[0_0_24px_rgba(242,192,80,0.2)]');
+        card.classList.add('border-on-surface/10', 'bg-surface-container/65', 'shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)]');
+        const title = card.querySelector('span.font-title-md');
+        const icon = card.querySelector('.material-symbols-outlined');
+        if (title) {
+          title.classList.remove('text-primary');
+          title.classList.add('text-on-surface');
+        }
+        if (icon) {
+          icon.classList.remove('text-primary');
+          icon.classList.add('text-on-surface-variant');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+
+      const activeCard = document.getElementById('card-' + routeKey);
+      if (activeCard) {
+        activeCard.classList.remove('border-on-surface/10', 'bg-surface-container/65', 'shadow-[0_16px_40px_-8px_rgba(4,10,24,0.6)]');
+        activeCard.classList.add('border-primary', 'bg-surface-container-high/75', 'shadow-[0_0_24px_rgba(242,192,80,0.2)]');
+        const title = activeCard.querySelector('span.font-title-md');
+        const icon = activeCard.querySelector('.material-symbols-outlined');
+        if (title) {
+          title.classList.remove('text-on-surface');
+          title.classList.add('text-primary');
+        }
+        if (icon) {
+          icon.classList.remove('text-on-surface-variant');
+          icon.classList.add('text-primary');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      }
+
+      const detailTitle = document.getElementById('route-detail-title');
+      if (detailTitle && routeTitles[routeKey]) {
+        detailTitle.textContent = routeTitles[routeKey];
+      }
+    }
+  </script>
+</body></html>

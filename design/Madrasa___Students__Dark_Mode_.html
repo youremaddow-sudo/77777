@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — Students Directory</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#d9e2ff",
+            "on-primary-fixed-variant": "#5c4300",
+            "on-secondary-container": "#a6b8e8",
+            "on-tertiary": "#3e2e00",
+            "surface-dim": "#021231",
+            "primary-fixed-dim": "#f1bf4f",
+            "primary": "#f2c050",
+            "background": "#021231",
+            "on-surface-variant": "#d2c5b0",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface-variant": "#263454",
+            "tertiary": "#eac35c",
+            "surface-bright": "#2a3959",
+            "on-secondary": "#1c2f57",
+            "on-tertiary-container": "#513d00",
+            "surface-container": "#0f1f3e",
+            "on-primary": "#402d00",
+            "on-tertiary-fixed": "#241a00",
+            "surface-tint": "#f1bf4f",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00",
+            "inverse-primary": "#795900",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#031a42",
+            "on-primary-fixed": "#261a00",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-tertiary-fixed-variant": "#594400",
+            "surface": "#021231",
+            "inverse-surface": "#d9e2ff",
+            "secondary": "#b4c6f7",
+            "on-error-container": "#ffdad6",
+            "outline": "#9b8f7c",
+            "surface-container-low": "#0a1a39",
+            "primary-fixed": "#ffdf9f",
+            "error": "#ffb4ab",
+            "primary-container": "#d4a537",
+            "inverse-on-surface": "#213050",
+            "surface-container-highest": "#263454",
+            "secondary-fixed": "#d9e2ff",
+            "tertiary-fixed": "#ffdf93",
+            "tertiary-container": "#cda844",
+            "outline-variant": "#4e4636",
+            "error-container": "#93000a",
+            "secondary-container": "#364872",
+            "surface-container-high": "#1b2949"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .gold-glow {
+      box-shadow: 0 0 22px rgba(212, 165, 55, 0.28);
+    }
+    .gold-glow-hover:hover {
+      box-shadow: 0 0 28px rgba(242, 192, 80, 0.42);
+    }
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(0, 13, 42, 0.65);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0, 13, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(212, 165, 55, 0.3);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 192, 80, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-xl">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-4 mb-6">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-container to-primary flex items-center justify-center gold-glow shrink-0">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary leading-tight">Madrasa</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Academic Administration</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Active Tab: Students -->
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-primary dark:text-primary font-bold bg-primary-container/15 border border-primary/40 gold-glow transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span>Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Fees &amp; Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span>Overdue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">directions_bus</span>
+<span>Bus</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span>Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Institutional Footer Card -->
+<div class="p-3 rounded-xl bg-surface-container/60 border border-outline-variant/30">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-lg">verified_user</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Academic Year 2024–25</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Term 2 · Active</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="flex-1 ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-30 flex items-center justify-between px-8 h-18 py-3.5 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-md shrink-0">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Students</h1>
+<!-- Global Search (on_left) -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-lowest/90 border border-outline-variant/40 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="globalSearch" placeholder="Global search across Madrasa..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<!-- Language Switcher -->
+<div class="relative">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-container-high/70 border border-outline-variant/30 font-label-md text-label-md text-on-surface hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" id="langBtn" type="button">
+<span class="material-symbols-outlined text-primary text-lg">translate</span>
+<span id="currentLangLabel">English</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-surface-container-high border border-outline-variant/40 shadow-2xl py-1.5 z-50" id="langMenu">
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-primary bg-primary/10 hover:bg-surface-variant transition-colors" data-lang="English" type="button">English</button>
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-on-surface hover:bg-surface-variant transition-colors" data-lang="Soomaali" type="button">Soomaali</button>
+<button class="lang-option w-full text-left px-4 py-2 font-body-md text-body-md text-on-surface hover:bg-surface-variant transition-colors" data-lang="አማርኛ" type="button">አማርኛ</button>
+</div>
+</div>
+<!-- Theme Toggle -->
+<button aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<!-- Notifications -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary gold-glow"></span>
+</button>
+<!-- Administrator Profile Avatar -->
+<div class="flex items-center gap-3 pl-2">
+<img alt="Administrator Profile Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary/50" data-alt="Portrait of a distinguished school administrator in dark navy tailored attire, warm soft studio lighting, deep navy background, high-trust executive aesthetic, crisp modern photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwQZ0HtNXvC-Ss8W2qw3sQGdQp47MDH4Xwy3Lj9qbx1Yl4TKuWmFCuT83GE4ktBdosk9tX3SQy6jBWrdAGaVCkRe7ee6dnIHDRsQ1zSFbGV83TWZcuCqdUzv8y8oNknAa7_Gy12yNnL4-dc_XSzamPPokwrxibygiidaolTM40aENX4MQ7u7k-EH2AXrTJ64kk0-B-uXGNYnfHguSuQzSbtToWXkeyNaw3IWNUv14"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col gap-6 p-8 overflow-hidden">
+<!-- Header Card -->
+<section class="glass-card rounded-3xl p-6 flex items-center justify-between gap-6 shrink-0">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-lowest/80 border border-outline-variant/30 p-2 flex items-center justify-center shrink-0 overflow-hidden">
+<img alt="3D graduation cap on books illustration" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgEpvLZ58CKMYckWYsuQ3XqDTkeMwmosxXhp7nxbopjasJHaIywSM2AU2zsOjuhGWBo4uLE1NZqyGIcxU7Be-ficfjtEEk8pA4tOqPWlCtwQbSacWPZ7WCkrXslXiZHuhy3Xyax6h12jcdGQcPv11EPc6moRxsqFgyCXFtD5aDYwMHCvgj1wvvQ9GNSqEht7xMypHH_3ykWzmq3qFCA4FyJ0Aut3nQnKmyuvdzZ3k"/>
+</div>
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-primary">Enrollment Directory</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Student Records</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-0.5">412 Active Students · Grades 1–8</p>
+</div>
+</div>
+<button class="px-6 py-3 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg font-bold gold-glow gold-glow-hover flex items-center gap-2 transition-all duration-200 active:scale-95 shrink-0" type="button">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>+ Add Student</span>
+</button>
+</section>
+<!-- Filter Bar -->
+<section class="flex flex-wrap items-center justify-between gap-4 shrink-0">
+<!-- Search Input -->
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="studentSearchInput" placeholder="Search name or guardian phone..." type="text"/>
+</div>
+<!-- Class Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="gradeFilterChips">
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-gradient-to-r from-primary-container to-primary text-on-primary font-semibold gold-glow transition-all" data-grade="all" type="button">All Grades</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 1" type="button">Grade 1</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 2" type="button">Grade 2</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 3" type="button">Grade 3</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 4" type="button">Grade 4</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 5" type="button">Grade 5</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 6" type="button">Grade 6</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 7" type="button">Grade 7</button>
+<button class="grade-chip px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container/70 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-grade="Grade 8" type="button">Grade 8</button>
+</div>
+</section>
+<!-- Glassmorphism Data Table (Inner Table Scrolls) -->
+<section class="glass-card rounded-3xl flex-1 flex flex-col min-h-0 overflow-hidden">
+<div class="overflow-y-auto custom-scrollbar flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 z-10 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30">
+<tr>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Student Photo &amp; Name</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Class</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Fee Status</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Bus</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Guardian Phone</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="studentsTableBody">
+<!-- Row 1: Amina Yusuf -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 6" data-name="amina yusuf" data-phone="+251 91 234 5678">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Amina Yusuf" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of a bright young female elementary student wearing a neat navy school uniform, warm soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAznQP7YlKUFo6KMNCsN_y8oidCKU7UYKFAUmDvde_n51dsl5TZoklq22fwz7QZQkOuWiubA_WJ0zJM4Hm7AMR5w92fuya8eDmTwFz8XDAa0T2MMkrUKENvsflfZU_QnLJWwTsxqX4M_Ya9h7x2VqSDsc09lBllc2mXNzs_kDwl0rUjFkF1XQjG7829tpIllnNaLYDxREBMyWT2tpp1ziIehVmUoL2X3G3Bh0AjG2Y"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Amina Yusuf</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-014</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 6</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md border" style="background-color: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(52, 211, 153, 0.35);">
+<span class="w-1.5 h-1.5 rounded-full" style="background-color: #34d399;"></span>
+                    Paid
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-primary" title="Bus Active">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 234 5678</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+<!-- Row 2: Bereket Hailu -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 4" data-name="bereket hailu" data-phone="+251 91 876 5432">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Bereket Hailu" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of a cheerful young male elementary student in a crisp dark navy school blazer, soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC55iZiD0u9z-HmrYHYRN4J0gXwzkmJH33zujjDTaV0IrWrEipMgeP8pOvB-vMfgXuoslfDQ7nwxJiVZWVkYbnSn2jwm5cOpBO8Ar1dizrYB_Gt3M4K2kR8i4UkYWmGDaRd_10YiXyIIm_LpBm1LPJX3qPNn0nt8fCBqDNoNNCJZ7OfNvnn7mXmjXa_vHxAzQFBugqllrBw6w9bKTpygKO5xsjzpuNtisWXRYK0n98"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Bereket Hailu</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-089</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 4</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md bg-primary-container/20 text-primary border border-primary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Partial
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-primary" title="Bus Active">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 91 876 5432</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+<!-- Row 3: Hodan Ali -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 8" data-name="hodan ali" data-phone="+251 92 345 6789">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Hodan Ali" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of a poised teenage female middle school student wearing a neat navy school uniform, warm soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvbMbdS9nmgb_iZiD_3WM4tCq8-IHF-dojNT6E9-GBqmcumElruRzSxuiqS9riRCESJGgMw3uE4d8GEbPkbsnL1frc1pJsaySQnM2sJT8YJRNoSf9SjbmKaW5R0Wqz-eAp270dYBqJla3v5pMU5KE5uwLCU6OJjxpReZIE3JoFe3AL9t4vhL-oFwLU3VQ6iJMqjtb4uC30YBS9KTWC83-zNesQ-63NyM66K0rOKME"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Hodan Ali</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-112</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 8</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md bg-error-container/40 text-error border border-error/40">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Overdue
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-on-surface-variant/35" title="Bus Inactive">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 92 345 6789</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+<!-- Row 4: Yohannes Tesfaye -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 7" data-name="yohannes tesfaye" data-phone="+251 93 456 7890">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Yohannes Tesfaye" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of a focused teenage male middle school student in a crisp dark navy school uniform, soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALki5n0n-2zomTau5nkwTX6QgXX3715f-LJQFgXdnDBsSZWV7GKObJv1ho_7VTlTZQZlnNEPuGF8agDmpONPrAUlFxKJmrpNNKtpX9bPs-s3fsi6pi4t_SWirhFzqhAXnnP7tL-q_lgA4aVeBbjBrLtlEaFsHHeNnU6DBmghrLBnq0V6PiFDCbsr1q02sf7mKRd_EaosOTZDqpZdt2roGAkLZ30HBeRqilajfUdQQ"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Yohannes Tesfaye</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-145</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 7</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md border" style="background-color: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(52, 211, 153, 0.35);">
+<span class="w-1.5 h-1.5 rounded-full" style="background-color: #34d399;"></span>
+                    Paid
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-primary" title="Bus Active">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 93 456 7890</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+<!-- Row 5: Sumaya Mohamed -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 2" data-name="sumaya mohamed" data-phone="+251 94 567 8901">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Sumaya Mohamed" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of a smiling young female elementary student wearing a neat navy school uniform, warm soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWTgw-cAiAtcqwsUIAK-H4bQS6rSUCn2nLb1jsHGLxPYbUHNx6vq0JA0ZqQ9iMwmp006LjNPfW0VvkwwCj6bU03tzssCXDbwQUIns0mbwwp0LNzA_86coMEvhiu0Nd2QyzU77dCZo2GbAm_GG-O-xkAMHYlHznJewvkZDT0Xz4RZfMALFp3xRwzlNzMhxy32a9qUmY_rRkQg9Z7m_5yKnQJmsJGma7b_dBE63iuWk"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Sumaya Mohamed</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-203</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 2</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md border" style="background-color: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(52, 211, 153, 0.35);">
+<span class="w-1.5 h-1.5 rounded-full" style="background-color: #34d399;"></span>
+                    Paid
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-on-surface-variant/35" title="Bus Inactive">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 94 567 8901</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+<!-- Row 6: Kidist Alemu -->
+<tr class="student-row hover:bg-surface-variant/20 transition-colors" data-grade="Grade 5" data-name="kidist alemu" data-phone="+251 95 678 9012">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Kidist Alemu" class="w-10 h-10 rounded-full object-cover border border-primary/40 shrink-0" data-alt="Portrait of an attentive young female elementary student wearing a neat navy school uniform, warm soft studio lighting, deep navy background, clean modern academic portrait photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADd5tbT4S3b1MW2qEf1lMARVEpzcRf2IGMs_-1B_J0xhD-D7-tRnvKCzOzYfThoeysxQuc7Rt1Uyo5MkYp_LLP_-UVbKKxsjppctMYx6W_DwMZHBRwDY9NIlHCy2CXzefOzhKFpu_3PuqIuJY3t0HOZO4xNpXnwwegRTrvnnInyxpbYyABOel39rj0COhqBhFw6fKoQr60sjLE_nqouFRBljviw6bRB3caTS8NmRk"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Kidist Alemu</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">ID: MDR-2024-251</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface">Grade 5</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-md text-label-md bg-primary-container/20 text-primary border border-primary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    Partial
+                  </span>
+</td>
+<td class="py-4 px-6 text-center">
+<span class="material-symbols-outlined text-primary" title="Bus Active">directions_bus</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">+251 95 678 9012</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high/70 border border-primary/30 font-label-md text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-all" type="button">View Profile</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="px-6 py-3.5 bg-surface-container-lowest/70 border-t border-outline-variant/20 flex items-center justify-between shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing <span class="text-on-surface font-semibold" id="visibleCount">6</span> of 412 students</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/30 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/30 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // Language Switcher Dropdown
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const currentLangLabel = document.getElementById('currentLangLabel');
+
+    langBtn.addEventListener('click', () => {
+      langMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLangLabel.textContent = btn.dataset.lang;
+        langMenu.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+        langMenu.classList.add('hidden');
+      }
+    });
+
+    // Student Search & Grade Chip Filtering
+    const searchInput = document.getElementById('studentSearchInput');
+    const gradeChips = document.querySelectorAll('.grade-chip');
+    const studentRows = document.querySelectorAll('.student-row');
+    const visibleCount = document.getElementById('visibleCount');
+    let activeGrade = 'all';
+
+    function filterStudents() {
+      const query = searchInput.value.toLowerCase().trim();
+      let count = 0;
+      studentRows.forEach(row => {
+        const name = row.dataset.name;
+        const phone = row.dataset.phone.toLowerCase();
+        const grade = row.dataset.grade;
+        const matchesSearch = name.includes(query) || phone.includes(query);
+        const matchesGrade = activeGrade === 'all' || grade === activeGrade;
+
+        if (matchesSearch && matchesGrade) {
+          row.classList.remove('hidden');
+          count++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+      visibleCount.textContent = count;
+    }
+
+    searchInput.addEventListener('input', filterStudents);
+
+    gradeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeGrade = chip.dataset.grade;
+        gradeChips.forEach(c => {
+          c.classList.remove('bg-gradient-to-r', 'from-primary-container', 'to-primary', 'text-on-primary', 'font-semibold', 'gold-glow');
+          c.classList.add('bg-surface-container/70', 'border', 'border-outline-variant/30', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container/70', 'border', 'border-outline-variant/30', 'text-on-surface-variant');
+        chip.classList.add('bg-gradient-to-r', 'from-primary-container', 'to-primary', 'text-on-primary', 'font-semibold', 'gold-glow');
+        filterStudents();
+      });
+    });
+  </script>
+</body></html>

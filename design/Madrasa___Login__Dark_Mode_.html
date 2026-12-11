@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — Institutional Sign In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#d9e2ff",
+            "on-primary-fixed-variant": "#5c4300",
+            "on-secondary-container": "#a6b8e8",
+            "on-tertiary": "#3e2e00",
+            "surface-dim": "#021231",
+            "primary-fixed-dim": "#f1bf4f",
+            "primary": "#f2c050",
+            "background": "#021231",
+            "on-surface-variant": "#d2c5b0",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface-variant": "#263454",
+            "tertiary": "#eac35c",
+            "surface-bright": "#2a3959",
+            "on-secondary": "#1c2f57",
+            "on-tertiary-container": "#513d00",
+            "surface-container": "#0f1f3e",
+            "on-primary": "#402d00",
+            "on-tertiary-fixed": "#241a00",
+            "surface-tint": "#f1bf4f",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00",
+            "inverse-primary": "#795900",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#031a42",
+            "on-primary-fixed": "#261a00",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-tertiary-fixed-variant": "#594400",
+            "surface": "#021231",
+            "inverse-surface": "#d9e2ff",
+            "secondary": "#b4c6f7",
+            "on-error-container": "#ffdad6",
+            "outline": "#9b8f7c",
+            "surface-container-low": "#0a1a39",
+            "primary-fixed": "#ffdf9f",
+            "error": "#ffb4ab",
+            "primary-container": "#d4a537",
+            "inverse-on-surface": "#213050",
+            "surface-container-highest": "#263454",
+            "secondary-fixed": "#d9e2ff",
+            "tertiary-fixed": "#ffdf93",
+            "tertiary-container": "#cda844",
+            "outline-variant": "#4e4636",
+            "error-container": "#93000a",
+            "secondary-container": "#364872",
+            "surface-container-high": "#1b2949"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      border-radius: 24px;
+      background: rgba(17, 37, 77, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(4, 10, 24, 0.6);
+    }
+    .gold-glow-btn {
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.25);
+    }
+    .gold-glow-btn:hover {
+      box-shadow: 0 0 28px rgba(212, 165, 55, 0.45);
+    }
+    .glass-pill {
+      background: rgba(10, 26, 57, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-gradient-overlay {
+      background: linear-gradient(180deg, rgba(2, 18, 49, 0.25) 0%, rgba(2, 18, 49, 0.55) 55%, rgba(0, 13, 42, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col lg:flex-row overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Left Hero Panel -->
+<section class="relative w-full lg:w-7/12 min-h-[420px] lg:min-h-screen flex flex-col justify-between p-8 lg:p-12 overflow-hidden bg-surface-container-lowest">
+<!-- 3D Luxury School Building Illustration -->
+<img alt="Madrasa 3D Luxury School Building" class="absolute inset-0 w-full h-full object-cover object-center scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK94XwgiYfTVat0PcBYHvN4mM2sueRpr4PNcmqhTJ443-8SE3xxfbisg4a7eDdKUJnxhM0aIDuiw7TFG9GwxJRjyhbTAXnCIWYZw8Kol2YtayAvjoDPyoOhn9G7QXBQ344enDxlrTqbzrlfgKR7nQy1vZwg_5iUQ40H-v78uzTSR1hGKjrG8wPNV_sMRmmEuQS6SNwu_ApPRkaF2KYhAZaLgNIVf1DxhfLZ4LL7ec"/>
+<!-- Subtle Dark Navy Gradient Overlay -->
+<div class="hero-gradient-overlay absolute inset-0 pointer-events-none"></div>
+<!-- Top Left: Madrasa Crest & Brand -->
+<div class="relative z-10 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container/80 backdrop-blur-md border border-primary/30 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Madrasa</h1>
+<p class="font-label-md text-label-md text-primary">Academic Administration</p>
+</div>
+</div>
+<!-- Bottom Left: Welcome Tagline in English, Amharic & Somali -->
+<div class="relative z-10 max-w-xl mt-12 lg:mt-0 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-container/15 border border-primary/30 backdrop-blur-md">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Institutional Portal</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight">
+        እንኳን ደህና መጡ — Ku soo dhawoow Madrasa
+      </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Calm command, institutional prestige, and effortless clarity for academic directors, administrators, and faculty.
+      </p>
+</div>
+</section>
+<!-- Right Login Panel -->
+<main class="w-full lg:w-5/12 min-h-screen flex items-center justify-center p-6 sm:p-10 lg:p-12 bg-background relative">
+<!-- Subtle ambient radial glow behind card -->
+<div class="absolute w-96 h-96 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="glass-card w-full max-w-md p-8 relative z-10 space-y-7">
+<!-- 3-Language Switcher Pill -->
+<div class="flex justify-center">
+<div aria-label="Language Switcher" class="glass-pill inline-flex items-center p-1 rounded-full gap-1" role="group">
+<button class="lang-btn px-4 py-1.5 rounded-full font-label-md text-label-md bg-gradient-to-r from-primary-container to-primary text-on-primary transition-all duration-200" data-lang="en" type="button">
+            English
+          </button>
+<button class="lang-btn px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-lang="so" type="button">
+            Soomaali
+          </button>
+<button class="lang-btn px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200" data-lang="am" type="button">
+            አማርኛ
+          </button>
+</div>
+</div>
+<!-- Card Header -->
+<div class="text-center space-y-1.5">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="login-title">Welcome Back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant" id="login-subtitle">Sign in to access your institutional workspace</p>
+</div>
+<!-- Role Selector Tabs -->
+<div aria-label="Role Selector" class="grid grid-cols-2 p-1 rounded-xl bg-surface-container-lowest border border-outline-variant/40" role="tablist">
+<button aria-selected="true" class="role-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-label-lg text-label-lg bg-surface-container-high text-primary border border-primary/30 transition-all duration-200" data-role="admin" role="tab" type="button">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+<span>Admin / Accountant</span>
+</button>
+<button aria-selected="false" class="role-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200" data-role="teacher" role="tab" type="button">
+<span class="material-symbols-outlined text-lg">school</span>
+<span>Teacher</span>
+</button>
+</div>
+<!-- Login Form -->
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<!-- Email / Phone Input -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="identity">Email or Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl pointer-events-none">mail</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-on-surface placeholder-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" id="identity" placeholder="director@madrasa.edu" required="" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="block font-label-lg text-label-lg text-on-surface" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl pointer-events-none">lock</span>
+<input class="w-full pl-11 pr-11 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-on-surface placeholder-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" id="password" placeholder="Enter your password" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me Checkbox -->
+<div class="flex items-center justify-between pt-1">
+<label class="inline-flex items-center gap-2.5 cursor-pointer group">
+<input class="w-4 h-4 rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember me</span>
+</label>
+</div>
+<!-- Glowing Warm Gold Sign In Button -->
+<button class="gold-glow-btn w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-title-md text-title-md flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Note -->
+<p class="text-center font-label-md text-label-md text-on-surface-variant/80 pt-2">
+        Protected by Madrasa Institutional Security
+      </p>
+</div>
+</main>
+<script>
+    // Language Switcher Interaction
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const loginTitle = document.getElementById('login-title');
+    const loginSubtitle = document.getElementById('login-subtitle');
+
+    const translations = {
+      en: {
+        title: 'Welcome Back',
+        subtitle: 'Sign in to access your institutional workspace'
+      },
+      so: {
+        title: 'Ku soo dhawoow',
+        subtitle: 'Gal si aad u hesho goobtaada shaqada ee machadka'
+      },
+      am: {
+        title: 'እንኳን ደህና መጡ',
+        subtitle: 'ወደ ተቋማዊ የሥራ ቦታዎ ለመግባት ይግቡ'
+      }
+    };
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        langButtons.forEach(b => {
+          b.className = 'lang-btn px-4 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        });
+        btn.className = 'lang-btn px-4 py-1.5 rounded-full font-label-md text-label-md bg-gradient-to-r from-primary-container to-primary text-on-primary transition-all duration-200';
+        const lang = btn.getAttribute('data-lang');
+        if (translations[lang]) {
+          loginTitle.textContent = translations[lang].title;
+          loginSubtitle.textContent = translations[lang].subtitle;
+        }
+      });
+    });
+
+    // Role Selector Tabs Interaction
+    const roleTabs = document.querySelectorAll('.role-tab');
+    const identityInput = document.getElementById('identity');
+
+    roleTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        roleTabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'role-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'role-tab flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-label-lg text-label-lg bg-surface-container-high text-primary border border-primary/30 transition-all duration-200';
+        const role = tab.getAttribute('data-role');
+        identityInput.placeholder = role === 'teacher' ? 'faculty@madrasa.edu' : 'director@madrasa.edu';
+      });
+    });
+
+    // Password Visibility Toggle
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePassword.querySelector('span').textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  </script>
+</body></html>

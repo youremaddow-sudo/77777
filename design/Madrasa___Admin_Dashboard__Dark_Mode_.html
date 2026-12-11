@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Madrasa — Academic Administration Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#d9e2ff",
+            "on-primary-fixed-variant": "#5c4300",
+            "on-secondary-container": "#a6b8e8",
+            "on-tertiary": "#3e2e00",
+            "surface-dim": "#021231",
+            "primary-fixed-dim": "#f1bf4f",
+            "primary": "#f2c050",
+            "background": "#021231",
+            "on-surface-variant": "#d2c5b0",
+            "secondary-fixed-dim": "#b4c6f7",
+            "surface-variant": "#263454",
+            "tertiary": "#eac35c",
+            "surface-bright": "#2a3959",
+            "on-secondary": "#1c2f57",
+            "on-tertiary-container": "#513d00",
+            "surface-container": "#0f1f3e",
+            "on-primary": "#402d00",
+            "on-tertiary-fixed": "#241a00",
+            "surface-tint": "#f1bf4f",
+            "on-surface": "#d9e2ff",
+            "on-primary-container": "#533c00",
+            "inverse-primary": "#795900",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#031a42",
+            "on-primary-fixed": "#261a00",
+            "surface-container-lowest": "#000d2a",
+            "tertiary-fixed-dim": "#e9c25b",
+            "on-secondary-fixed-variant": "#34466f",
+            "on-tertiary-fixed-variant": "#594400",
+            "surface": "#021231",
+            "inverse-surface": "#d9e2ff",
+            "secondary": "#b4c6f7",
+            "on-error-container": "#ffdad6",
+            "outline": "#9b8f7c",
+            "surface-container-low": "#0a1a39",
+            "primary-fixed": "#ffdf9f",
+            "error": "#ffb4ab",
+            "primary-container": "#d4a537",
+            "inverse-on-surface": "#213050",
+            "surface-container-highest": "#263454",
+            "secondary-fixed": "#d9e2ff",
+            "tertiary-fixed": "#ffdf93",
+            "tertiary-container": "#cda844",
+            "outline-variant": "#4e4636",
+            "error-container": "#93000a",
+            "secondary-container": "#364872",
+            "surface-container-high": "#1b2949"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Manrope"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(15, 31, 62, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -8px rgba(0, 13, 42, 0.6);
+    }
+    .gold-pill-glow {
+      background: linear-gradient(135deg, #d4a537 0%, #f2c050 100%);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.28);
+    }
+    .gold-pill-glow:hover {
+      box-shadow: 0 0 28px rgba(242, 192, 80, 0.45);
+    }
+    .active-nav-pill {
+      background: rgba(212, 165, 55, 0.15);
+      border: 1px solid rgba(242, 192, 80, 0.45);
+      box-shadow: 0 0 20px rgba(212, 165, 55, 0.2);
+    }
+    @keyframes progressRing {
+      from {
+        stroke-dashoffset: 408.4;
+      }
+      to {
+        stroke-dashoffset: 80.05;
+      }
+    }
+    .animate-ring {
+      animation: progressRing 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary/30 selection:text-primary overflow-x-hidden">
+<!-- Fixed Left Vertical Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col justify-between p-4 z-40 bg-surface-container-lowest dark:bg-surface-container-lowest shadow-xl">
+<div>
+<!-- Institutional Branding -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 border border-primary/30 shadow-md">
+<img class="w-full h-full object-cover" data-alt="A refined luxury institutional crest emblem for Madrasa Academy, featuring a minimalist geometric golden crescent and open book motif set against a deep midnight navy blue background with subtle metallic gold lighting and glassmorphic sheen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtjY8Ic9132Eaf9JSORjigYnm0fCn1YlyDUSVBTuyPpEhN1SEPDLCkVWmwOGIlTtNMqzi6-IDpPaMu7jal6kq8UzHl7KGj4FEJPyB6kPSpjsgTwQVNd8cE-uv-L9zglOtu4hXFSDQ6CE3VCLh7nQYCvN9tXTlsldaKg7IO310XvXszK-qgnj9FeJkbmGg_Sc27jlTIc4PY8Q7h5IlpD9aLnKhHC1G0AmipyRqv6RQ"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary leading-none">Madrasa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Academic Administration</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+<a class="active-nav-pill flex items-center gap-3 px-3.5 py-2.5 rounded-full text-primary dark:text-primary font-bold transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="font-label-lg text-label-lg">Students</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-label-lg text-label-lg">Fees &amp; Payments</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-lg text-label-lg">Overdue</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+<span class="font-label-lg text-label-lg">Bus</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-label-lg text-label-lg">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Term Badge -->
+<div class="p-3.5 rounded-2xl bg-surface-container-low/80 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary">TERM 2 • 2024/25</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">420 Enrolled Students</p>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="ml-64 min-h-screen flex flex-col bg-surface">
+<!-- Sticky Top Navigation Bar -->
+<header class="sticky top-0 w-full z-30 flex items-center justify-between px-8 h-[72px] bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-md">
+<!-- Left: Page Title & Global Search -->
+<div class="flex items-center gap-8">
+<h1 class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Dashboard</h1>
+<div class="relative hidden md:flex items-center w-80">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest/90 text-on-surface placeholder-on-surface-variant/70 font-body-md text-body-md pl-10 pr-4 py-2 rounded-full border border-outline-variant/50 focus:border-primary focus:ring-1 focus:ring-primary/50 focus:outline-none transition-all" placeholder="Search students, invoices, or routes..." type="text"/>
+</div>
+</div>
+<!-- Right: Language Switcher, Theme Toggle, Notifications, Admin Avatar -->
+<div class="flex items-center gap-3">
+<!-- Language Switcher -->
+<div class="relative">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/70 hover:bg-surface-variant text-on-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" id="langToggle" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">translate</span>
+<span class="font-label-md text-label-md" id="currentLang">English</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-40 rounded-xl glass-card py-1.5 z-50" id="langMenu">
+<button class="lang-option w-full text-left px-4 py-2 font-label-md text-label-md text-primary bg-primary/10 hover:bg-surface-variant/60 transition-colors" data-lang="English" type="button">English</button>
+<button class="lang-option w-full text-left px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-variant/60 transition-colors" data-lang="Soomaali" type="button">Soomaali</button>
+<button class="lang-option w-full text-left px-4 py-2 font-label-md text-label-md text-on-surface hover:bg-surface-variant/60 transition-colors" data-lang="አማርኛ" type="button">አማርኛ</button>
+</div>
+</div>
+<!-- Light / Dark Toggle -->
+<button aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" id="themeToggle" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<!-- Notifications Bell -->
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-full flex items-center justify-center bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Admin Avatar -->
+<div class="flex items-center gap-2.5 pl-2">
+<img class="w-9 h-9 rounded-full object-cover border border-primary/50" data-alt="Portrait of a distinguished male school administrator in his forties wearing smart navy formal attire, warm studio lighting against a deep navy blue background, confident calm expression, modern corporate luxury photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTMZKoVzs9oKNY5NSY5fZfrSNOEd5qD0fNg66iTFq2Vs43onIRBNrtwB2pmtcO11T3UzFvvMgWIMi0MY-0cF1YUmlcnAwFe5FY5WIeay98VhcfZtACr5TmGbgigV__JTiYZul9_o4L6KffkJnYaiqg_O9vLnUl3H3l6qdey9E_lfr1Ed9rTt4951p0FeoaXxIP1mpxQp-XaJSUR3G_IwEWXk2dbpt9VfCbvUs873E"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+<!-- Header Banner -->
+<section class="glass-card rounded-3xl px-8 py-6 flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
+<div class="flex flex-col gap-3 z-10 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-primary">INSTITUTIONAL OVERVIEW</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Good morning, Ustadh Ibrahim — Subax wanaagsan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Monthly tuition collection is ahead of schedule at 80.4%, with 92% student attendance recorded across all grades today.</p>
+<div class="flex flex-wrap items-center gap-3 mt-2">
+<button class="gold-pill-glow inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-on-primary font-label-lg text-label-lg font-bold transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add_card</span>
+<span>Record Payment</span>
+</button>
+<button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface-container-high/70 border border-primary/30 text-on-surface hover:bg-surface-variant font-label-lg text-label-lg transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">person_add</span>
+<span>Add Student</span>
+</button>
+</div>
+</div>
+<!-- 3D Golden Trophy & Coins Illustration -->
+<div class="w-44 h-44 lg:w-48 lg:h-48 flex-shrink-0 rounded-2xl overflow-hidden bg-surface-container-lowest/40 border border-primary/20 shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwN6Y7uSOLd-IJ2QblokzAvnSsvWqEQ-Z7yPdyAp7OWgdgHCv8Ds-GZA2Ta25lkO4uk3ow7qD4_DvpqVs8304H_8O5AaCLBXwuMsxnnvAdg_VurwZa2v7bCl9NaOoIkiqA62mmoEwNQO2Kf1xc8waZwBhwTf0VIRLj-w2JjDD51uUuuFccoEFeihFs-z6Iig_2VmJc2N0Hxaoz0U1J9jBJzrod-0BTzQrGJwKy7xY"/>
+</div>
+</section>
+<!-- Main 12-Column Bento Grid -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Left Column (4 cols): Animated Circular Progress Ring Card -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-3xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Monthly Collection</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">Target: $60,000</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary/15 text-primary font-label-md text-label-md border border-primary/30">This Month</span>
+</div>
+<!-- Circular Progress Ring -->
+<div class="relative flex items-center justify-center my-6">
+<svg class="w-44 h-44 -rotate-90" viewbox="0 0 160 160">
+<defs>
+<lineargradient id="goldRingGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#d4a537"></stop>
+<stop offset="100%" stop-color="#f2c050"></stop>
+</lineargradient>
+</defs>
+<circle cx="80" cy="80" fill="none" r="65" stroke="rgba(255,255,255,0.08)" stroke-width="14"></circle>
+<circle class="animate-ring" cx="80" cy="80" fill="none" r="65" stroke="url(#goldRingGrad)" stroke-dasharray="408.4" stroke-dashoffset="80.05" stroke-linecap="round" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg text-headline-lg text-primary">80.4%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">COLLECTED</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-4 border-t border-outline-variant/30">
+<div class="bg-surface-container-low/70 rounded-xl p-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Collected</span>
+<span class="font-title-lg text-title-lg text-primary">$48,250</span>
+</div>
+<div class="bg-surface-container-low/70 rounded-xl p-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Remaining</span>
+<span class="font-title-lg text-title-lg text-on-surface">$11,750</span>
+</div>
+</div>
+</div>
+<!-- Right Column (8 cols): Stat Cards + Attendance + Overdue Preview -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+<!-- 2) Three Glassmorphism Stat Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Collected</span>
+<div class="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">$48,250</div>
+<span class="font-label-sm text-label-sm text-primary mt-1">+12.4% vs last month</span>
+</div>
+<div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Remaining</span>
+<div class="w-9 h-9 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">$11,750</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">19.6% of monthly goal</span>
+</div>
+<div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface-variant">Overdue Count</span>
+<div class="w-9 h-9 rounded-xl bg-error/15 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">18 Students</div>
+<span class="font-label-sm text-label-sm text-error mt-1">Action required</span>
+</div>
+</div>
+<!-- 3) Today's Attendance Progress Bar Card -->
+<div class="glass-card rounded-3xl p-6">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Today's Attendance</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">420 total students • Morning Roll Call</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface">92% Present</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">5% Late</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">3% Absent</span>
+</div>
+</div>
+</div>
+<!-- Segmented Progress Bar -->
+<div class="w-full h-3.5 rounded-full bg-surface-container-lowest overflow-hidden flex gap-0.5 p-0.5">
+<div class="h-full rounded-l-full bg-primary transition-all duration-700" style="width: 92%"></div>
+<div class="h-full bg-secondary transition-all duration-700" style="width: 5%"></div>
+<div class="h-full rounded-r-full bg-error transition-all duration-700" style="width: 3%"></div>
+</div>
+</div>
+<!-- 4) Overdue Preview List -->
+<div class="glass-card rounded-3xl p-6 flex-1">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Overdue Preview</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Priority tuition follow-ups</p>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-1" href="#">
+<span>View all 18</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="divide-y divide-outline-variant/25">
+<!-- Student 1 -->
+<div class="py-3 flex items-center justify-between gap-4 hover:bg-surface-variant/20 px-2 rounded-xl transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-lg text-label-lg font-bold">AH</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Abdirahman Hassan</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Grade 6</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-title-md text-title-md text-error">$450</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high/80 hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">call</span>
+<span>Call</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/30 hover:bg-primary/25 text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px]">notifications_active</span>
+<span>Remind</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 2 -->
+<div class="py-3 flex items-center justify-between gap-4 hover:bg-surface-variant/20 px-2 rounded-xl transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-lg text-label-lg font-bold">TB</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Tigist Bekele</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Grade 4</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-title-md text-title-md text-error">$320</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high/80 hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">call</span>
+<span>Call</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/30 hover:bg-primary/25 text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px]">notifications_active</span>
+<span>Remind</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 3 -->
+<div class="py-3 flex items-center justify-between gap-4 hover:bg-surface-variant/20 px-2 rounded-xl transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-lg text-label-lg font-bold">FO</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Fatima Omar</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Grade 7</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-title-md text-title-md text-error">$580</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high/80 hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">call</span>
+<span>Call</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/30 hover:bg-primary/25 text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px]">notifications_active</span>
+<span>Remind</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student 4 -->
+<div class="py-3 flex items-center justify-between gap-4 hover:bg-surface-variant/20 px-2 rounded-xl transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-lg text-label-lg font-bold">DT</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">Dawit Tadesse</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Grade 2</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-title-md text-title-md text-error">$290</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high/80 hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary">call</span>
+<span>Call</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/30 hover:bg-primary/25 text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[15px]">notifications_active</span>
+<span>Remind</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const langToggle = document.getElementById('langToggle');
+    const langMenu = document.getElementById('langMenu');
+    const currentLang = document.getElementById('currentLang');
+    const langOptions = document.querySelectorAll('.lang-option');
+
+    langToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langMenu.classList.toggle('hidden');
+    });
+
+    langOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        currentLang.textContent = opt.getAttribute('data-lang');
+        langMenu.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      langMenu.classList.add('hidden');
+    });
+  </script>
+</body></html>
