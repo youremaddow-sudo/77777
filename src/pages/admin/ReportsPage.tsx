@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { DESIGN_ASSETS } from '../../data/seedData';
+import { motion } from 'motion/react';
 import { useMadrasa } from '../../context/MadrasaContext';
-import { ResilientImage } from '../../components/ResilientImage';
+import { Scene3DEmblem } from '../../components/Scene3DEmblem';
 
 const MONTHLY_COLLECTION_DATA = [
   { month: 'Sep', collected: 41200 },
@@ -28,7 +28,7 @@ const WEEKLY_ATTENDANCE_TREND = [
 ];
 
 export const ReportsPage: React.FC = () => {
-  const { students, busRoutes, classes, downloadCsv } = useMadrasa();
+  const { t, preferences, students, busRoutes, classes, downloadCsv } = useMadrasa();
   const [hoveredMonth, setHoveredMonth] = useState<string | null>(null);
   const [hoveredWeek, setHoveredWeek] = useState<number | null>(null);
 
@@ -47,7 +47,7 @@ export const ReportsPage: React.FC = () => {
     const overdue = students.filter((s) => s.amountOwed > 0);
     downloadCsv(
       'tuition-arrears-summary.csv',
-      ['Student Code', 'Student Name', 'Grade', 'Status', 'Days Late', 'Amount Owed ($)'],
+      [t.colStudentId, t.colStudent, t.colGrade, t.colStatus, t.colDaysLate, t.colAmountOwed],
       overdue.map((s) => [s.studentCode, s.name, s.grade, s.feeStatus, s.daysLate, s.amountOwed])
     );
   };
@@ -55,7 +55,7 @@ export const ReportsPage: React.FC = () => {
   const exportBusRevenue = () => {
     downloadCsv(
       'bus-route-revenue.csv',
-      ['Route', 'Bus #', 'Driver', 'Assigned Riders', 'Paid Riders', 'Unpaid Riders'],
+      [t.assignedRouteLabel, 'Bus #', t.driverPrefix, t.assignedRidersLabel, t.paidLower, t.dueLower],
       busRoutes.map((r) => {
         const riders = students.filter((s) => s.busRouteId === r.id);
         return [
@@ -73,7 +73,7 @@ export const ReportsPage: React.FC = () => {
   const exportGradeAttendance = () => {
     downloadCsv(
       'grade-by-grade-attendance.csv',
-      ['Grade', 'Section', 'Teacher', 'Total Pupils', 'Present', 'Late', 'Absent'],
+      [t.colGrade, t.sectionLabel, t.roleTeacher, t.enrolledStudentsWord, t.present, t.late, t.absent],
       classes.map((c) => [
         c.grade,
         c.section,
@@ -100,21 +100,18 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+      >
         <div className="flex items-center gap-4">
-          <ResilientImage
-            src={DESIGN_ASSETS.reportsAnalytics}
-            alt="Reports and Analytics"
-            className="w-16 h-16 rounded-2xl object-contain shrink-0"
-            fallbackIcon="analytics"
-          />
+          <Scene3DEmblem kind="reports" className="w-16 h-16" liteMode={preferences.liteMode} />
           <div>
             <h1 className="font-display text-2xl font-extrabold text-on-surface">
-              Institutional Reports & Analytics
+              {t.reportsTitle}
             </h1>
-            <p className="text-sm text-on-surface-variant mt-0.5">
-              6-month tuition revenue trends, weekly attendance rates, and exportable statements
-            </p>
+            <p className="text-sm text-on-surface-variant mt-0.5">{t.reportsSubtitle}</p>
           </div>
         </div>
 
@@ -125,7 +122,7 @@ export const ReportsPage: React.FC = () => {
             className="px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-xs sm:text-sm font-bold text-on-surface flex items-center gap-2 cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg text-primary">picture_as_pdf</span>
-            <span>Export PDF</span>
+            <span>{t.exportPdf}</span>
           </button>
           <button
             type="button"
@@ -133,10 +130,10 @@ export const ReportsPage: React.FC = () => {
             className="gold-glow-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg">table_view</span>
-            <span>Export Excel</span>
+            <span>{t.exportExcel}</span>
           </button>
         </div>
-      </section>
+      </motion.section>
 
       {/* Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -145,11 +142,9 @@ export const ReportsPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-lg font-bold text-on-surface">
-                Monthly Fee Collection
+                {t.monthlyFeeCollection}
               </h2>
-              <p className="text-xs text-on-surface-variant mt-0.5">
-                Sep – Feb vs $42k monthly baseline target
-              </p>
+              <p className="text-xs text-on-surface-variant mt-0.5">{t.monthlyFeeChartSub}</p>
             </div>
             <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold tabular-nums">
               +17.1% YoY
@@ -163,11 +158,11 @@ export const ReportsPage: React.FC = () => {
               className="absolute left-0 right-0 border-t border-dashed border-primary/60 pointer-events-none flex justify-end"
             >
               <span className="text-[10px] font-bold text-primary bg-surface-container px-1.5 -mt-2.5 rounded">
-                $42k Target
+                $42k
               </span>
             </div>
 
-            {MONTHLY_COLLECTION_DATA.map((item) => {
+            {MONTHLY_COLLECTION_DATA.map((item, idx) => {
               const heightPct = (item.collected / maxBar) * 100;
               const isHovered = hoveredMonth === item.month;
               return (
@@ -185,9 +180,11 @@ export const ReportsPage: React.FC = () => {
                     ${(item.collected / 1000).toFixed(1)}k
                   </span>
                   <div className="w-full max-w-[44px] h-40 flex items-end">
-                    <div
-                      style={{ height: `${heightPct}%` }}
-                      className={`w-full rounded-t-xl transition-all duration-300 ${
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: `${heightPct}%` }}
+                      transition={{ duration: 0.55, delay: idx * 0.05, ease: 'easeOut' }}
+                      className={`w-full rounded-t-xl transition-colors duration-300 ${
                         item.month === 'Feb' || isHovered
                           ? 'bg-gradient-to-t from-[#d4a537] to-[#f2c050] shadow-lg shadow-[#d4a537]/25'
                           : 'bg-secondary/45 group-hover:bg-primary/70'
@@ -206,16 +203,14 @@ export const ReportsPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-lg font-bold text-on-surface">
-                Weekly Attendance Trend
+                {t.weeklyAttendanceTrend}
               </h2>
-              <p className="text-xs text-on-surface-variant mt-0.5">
-                12-week institutional attendance rate (%)
-              </p>
+              <p className="text-xs text-on-surface-variant mt-0.5">{t.weeklyAttendanceSub}</p>
             </div>
             <span className="px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold tabular-nums">
               {hoveredWeek !== null
                 ? `${WEEKLY_ATTENDANCE_TREND[hoveredWeek].week}: ${WEEKLY_ATTENDANCE_TREND[hoveredWeek].rate}%`
-                : 'Avg: 92.6%'}
+                : '92.6%'}
             </span>
           </div>
 
@@ -302,17 +297,19 @@ export const ReportsPage: React.FC = () => {
 
       {/* Bottom 3 Downloadable Summary Report Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+        <motion.div
+          whileHover={{ y: -3 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+          className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"
+        >
           <div className="space-y-1.5">
             <span className="w-10 h-10 rounded-xl bg-error/15 text-error flex items-center justify-center">
               <span className="material-symbols-outlined">receipt</span>
             </span>
             <h3 className="font-display font-bold text-base text-on-surface pt-2">
-              Tuition Arrears Summary
+              {t.tuitionArrearsTitle}
             </h3>
-            <p className="text-xs text-on-surface-variant">
-              Detailed breakdown of partial and overdue student accounts with guardian contacts.
-            </p>
+            <p className="text-xs text-on-surface-variant">{t.tuitionArrearsDesc}</p>
           </div>
           <button
             type="button"
@@ -320,21 +317,23 @@ export const ReportsPage: React.FC = () => {
             className="w-full py-2.5 rounded-full bg-surface-container-high hover:bg-primary/20 text-xs font-bold text-on-surface hover:text-primary flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">download</span>
-            <span>Download CSV</span>
+            <span>{t.downloadCsvLabel}</span>
           </button>
-        </div>
+        </motion.div>
 
-        <div className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+        <motion.div
+          whileHover={{ y: -3 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+          className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"
+        >
           <div className="space-y-1.5">
             <span className="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
               <span className="material-symbols-outlined">directions_bus</span>
             </span>
             <h3 className="font-display font-bold text-base text-on-surface pt-2">
-              Bus Route Revenue
+              {t.busRevenueTitle}
             </h3>
-            <p className="text-xs text-on-surface-variant">
-              Rider utilization, paid vs unpaid transport fees, and capacity metrics per route.
-            </p>
+            <p className="text-xs text-on-surface-variant">{t.busRevenueDesc}</p>
           </div>
           <button
             type="button"
@@ -342,21 +341,23 @@ export const ReportsPage: React.FC = () => {
             className="w-full py-2.5 rounded-full bg-surface-container-high hover:bg-primary/20 text-xs font-bold text-on-surface hover:text-primary flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">download</span>
-            <span>Download CSV</span>
+            <span>{t.downloadCsvLabel}</span>
           </button>
-        </div>
+        </motion.div>
 
-        <div className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+        <motion.div
+          whileHover={{ y: -3 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+          className="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"
+        >
           <div className="space-y-1.5">
             <span className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
               <span className="material-symbols-outlined">fact_check</span>
             </span>
             <h3 className="font-display font-bold text-base text-on-surface pt-2">
-              Grade-by-Grade Attendance
+              {t.gradeAttendanceTitle}
             </h3>
-            <p className="text-xs text-on-surface-variant">
-              Present, late, and absent counts across Grades 1 through 8 with assigned faculty.
-            </p>
+            <p className="text-xs text-on-surface-variant">{t.gradeAttendanceDesc}</p>
           </div>
           <button
             type="button"
@@ -364,9 +365,9 @@ export const ReportsPage: React.FC = () => {
             className="w-full py-2.5 rounded-full bg-surface-container-high hover:bg-primary/20 text-xs font-bold text-on-surface hover:text-primary flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-base">download</span>
-            <span>Download CSV</span>
+            <span>{t.downloadCsvLabel}</span>
           </button>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

@@ -14,6 +14,8 @@ import {
   auth,
   createPaymentCloud,
   createStudentCloud,
+  deletePaymentCloud,
+  deleteStudentCloud,
   ensureUserAndSchoolWorkspace,
   googleProvider,
   loadSchoolCollections,
@@ -136,8 +138,10 @@ interface MadrasaContextValue {
     busRouteId: string;
     busStop: string;
     initialOwed: number;
-  }) => Promise<void>;
+    feeStatus?: FeeStatus;
+  }) => Promise<StudentRecord>;
   updateStudent: (student: StudentRecord) => Promise<void>;
+  deleteStudent: (studentId: string) => Promise<void>;
   sendReminder: (studentId: string) => Promise<void>;
   recordPayment: (input: {
     studentId: string;
@@ -145,6 +149,7 @@ interface MadrasaContextValue {
     amount: number;
     method: PaymentMethod;
   }) => Promise<PaymentRecord | null>;
+  deletePayment: (paymentId: string) => Promise<void>;
   assignBusRider: (input: {
     studentId: string;
     busRouteId: string;
@@ -174,6 +179,20 @@ function loadLocalSnapshot(): LocalStoredState | null {
   } catch {
     return null;
   }
+}
+
+function nextSequenceNumber(codes: string[], prefixRegex: RegExp, floor: number): number {
+  let maxVal = floor;
+  for (const code of codes) {
+    const m = code.match(prefixRegex);
+    if (m && m[1]) {
+      const parsed = Number.parseInt(m[1], 10);
+      if (Number.isFinite(parsed) && parsed > maxVal) {
+        maxVal = parsed;
+      }
+    }
+  }
+  return maxVal + 1;
 }
 
 export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -219,7 +238,7 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
-  // Sync DOM theme & lite-mode classes
+  // Sync DOM theme & language attributes
   useEffect(() => {
     const root = document.documentElement;
     if (preferences.theme === 'dark') {
@@ -268,6 +287,10 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   useEffect(() => {
     preferencesRef.current = preferences;
   }, [preferences]);
+
+  const getActiveTranslations = useCallback((): TranslationBundle => {
+    return TRANSLATIONS[preferencesRef.current.language] ?? TRANSLATIONS.en;
+  }, []);
 
   // Hydrate Firebase workspace when signed in with Google (deduplicated per uid)
   const hydrateCloudWorkspace = useCallback(
@@ -327,12 +350,12 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (user) {
         void hydrateCloudWorkspace(user).catch((err) => {
           console.error('Failed to hydrate cloud workspace:', err);
-          showToast('Cloud Sync Error', 'Could not load cloud workspace; using local mode.', 'warning');
+          showToast(getActiveTranslations().firestoreSynced, undefined, 'warning');
         });
       }
     });
     return () => unsub();
-  }, [hydrateCloudWorkspace, showToast]);
+  }, [getActiveTranslations, hydrateCloudWorkspace, showToast]);
 
   const signInLocal = useCallback(
     (identifier: string, role: PortalRole, lang: LanguageCode) => {
@@ -350,11 +373,8 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setIsAuthenticated(true);
       setAdminRoute('dashboard');
       setTeacherRoute('classes');
-      showToast(
-        role === 'teacher' ? 'Signed in to Teacher Portal' : 'Signed in to Admin Portal',
-        'Workspace ready',
-        'success'
-      );
+      const tr = TRANSLATIONS[lang] ?? TRANSLATIONS.en;
+      showToast(role === 'teacher' ? tr.teacherSubtitle : tr.adminSubtitle, tr.done, 'success');
     },
     [showToast]
   );
@@ -362,18 +382,19 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const signInGoogle = useCallback(
     async (role: PortalRole, lang: LanguageCode) => {
       pendingGoogleIntentRef.current = { role, lang };
+      const tr = TRANSLATIONS[lang] ?? TRANSLATIONS.en;
       try {
         const result = await signInWithPopup(auth, googleProvider);
         if (result.user) {
           await hydrateCloudWorkspace(result.user, role, lang);
           setAdminRoute('dashboard');
           setTeacherRoute('classes');
-          showToast('Cloud Sync Active', `Connected as ${result.user.email || result.user.displayName}`, 'success');
+          showToast(tr.firestoreSynced, result.user.email || result.user.displayName || '', 'success');
         }
       } catch (error) {
         pendingGoogleIntentRef.current = null;
         const message = error instanceof Error ? error.message : 'Unable to complete Google Sign-In.';
-        showToast('Google Sign-In Failed', message, 'warning');
+        showToast(tr.cloudPersistence, message, 'warning');
       }
     },
     [hydrateCloudWorkspace, showToast]
@@ -395,7 +416,11 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       preferencesRef.current = nextPrefs;
       setPreferences(nextPrefs);
       if (firebaseUser && authMode === 'firebase') {
-        await saveUserPreferencesCloud(firebaseUser.uid, nextPrefs);
+        try {
+          await saveUserPreferencesCloud(firebaseUser.uid, nextPrefs);
+        } catch (err) {
+          console.error('Cloud preference update failed:', err);
+        }
       }
     },
     [authMode, firebaseUser]
@@ -443,49 +468,99 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       busRouteId: string;
       busStop: string;
       initialOwed: number;
-    }) => {
-      const id = `stu-${Date.now()}`;
-      const num = 400 + students.length + 1;
+      feeStatus?: FeeStatus;
+    }): Promise<StudentRecord> => {
+      const tr = getActiveTranslations();
+      const id = `stu-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const nextNum = nextSequenceNumber(
+        students.map((s) => s.studentCode),
+        /MDR-\d+-(\d+)/,
+        400
+      );
       const avatar = DESIGN_ASSETS.studentAvatars[students.length % DESIGN_ASSETS.studentAvatars.length];
-      const feeStatus: FeeStatus = input.initialOwed > 0 ? 'Partial' : 'Paid';
+      const safeOwed = Math.max(0, Number(input.initialOwed) || 0);
+      const resolvedStatus: FeeStatus =
+        input.feeStatus ?? (safeOwed > 0 ? 'Partial' : 'Paid');
       const newStudent: StudentRecord = {
         id,
-        studentCode: `MDR-2025-${num}`,
+        studentCode: `MDR-2025-${String(nextNum).padStart(3, '0')}`,
         name: input.name.trim(),
         grade: input.grade,
         section: input.section,
-        feeStatus,
-        amountOwed: Math.max(0, input.initialOwed),
-        daysLate: input.initialOwed > 0 ? 3 : 0,
+        feeStatus: resolvedStatus,
+        amountOwed: safeOwed,
+        daysLate: resolvedStatus === 'Overdue' ? 14 : safeOwed > 0 ? 3 : 0,
         lastReminderDate: '—',
         busRouteId: input.busRouteId,
-        busStop: input.busRouteId ? input.busStop || 'Main Gate Stop' : 'No Bus Assigned',
+        busStop: input.busRouteId ? input.busStop.trim() || 'Main Gate Stop' : 'No Bus Assigned',
         busFeeStatus: input.busRouteId ? 'Unpaid' : 'None',
         guardianName: input.guardianName.trim(),
         guardianPhone: input.guardianPhone.trim(),
         avatarUrl: avatar,
       };
       setStudents((prev) => [newStudent, ...prev]);
+
       if (firebaseUser && authMode === 'firebase') {
-        await createStudentCloud(firebaseUser.uid, newStudent);
+        try {
+          await createStudentCloud(firebaseUser.uid, newStudent);
+        } catch (err) {
+          console.error('Cloud createStudent failed:', err);
+          showToast(tr.toastStudentEnrolledTitle, `${newStudent.name} (${tr.localDevice})`, 'warning');
+          return newStudent;
+        }
       }
-      showToast('Student Enrolled', `${newStudent.name} (${newStudent.studentCode}) added`, 'success');
+
+      showToast(tr.toastStudentEnrolledTitle, `${newStudent.name} (${newStudent.studentCode})`, 'success');
+      return newStudent;
     },
-    [authMode, firebaseUser, showToast, students.length]
+    [authMode, firebaseUser, getActiveTranslations, showToast, students]
   );
 
   const updateStudent = useCallback(
     async (student: StudentRecord) => {
+      const tr = getActiveTranslations();
       setStudents((prev) => prev.map((s) => (s.id === student.id ? student : s)));
       if (firebaseUser && authMode === 'firebase') {
-        await updateStudentCloud(firebaseUser.uid, student);
+        try {
+          await updateStudentCloud(firebaseUser.uid, student);
+        } catch (err) {
+          console.error('Cloud updateStudent failed:', err);
+          showToast(tr.toastProfileUpdatedTitle, `${student.name} (${tr.localDevice})`, 'warning');
+          return;
+        }
       }
     },
-    [authMode, firebaseUser]
+    [authMode, firebaseUser, getActiveTranslations, showToast]
+  );
+
+  const deleteStudent = useCallback(
+    async (studentId: string) => {
+      const tr = getActiveTranslations();
+      const target = students.find((s) => s.id === studentId);
+      setStudents((prev) => prev.filter((s) => s.id !== studentId));
+
+      if (firebaseUser && authMode === 'firebase') {
+        try {
+          await deleteStudentCloud(firebaseUser.uid, studentId);
+        } catch (err) {
+          console.error('Cloud deleteStudent failed:', err);
+          showToast(tr.toastStudentDeletedTitle, target?.name || '', 'warning');
+          return;
+        }
+      }
+
+      showToast(
+        tr.toastStudentDeletedTitle,
+        target ? `${target.name} (${target.studentCode})` : undefined,
+        'info'
+      );
+    },
+    [authMode, firebaseUser, getActiveTranslations, showToast, students]
   );
 
   const sendReminder = useCallback(
     async (studentId: string) => {
+      const tr = getActiveTranslations();
       const target = students.find((s) => s.id === studentId);
       if (!target) return;
       const todayLabel = new Date().toLocaleDateString('en-US', {
@@ -496,15 +571,19 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const updated: StudentRecord = { ...target, lastReminderDate: todayLabel };
       setStudents((prev) => prev.map((s) => (s.id === studentId ? updated : s)));
       if (firebaseUser && authMode === 'firebase') {
-        await updateStudentCloud(firebaseUser.uid, updated);
+        try {
+          await updateStudentCloud(firebaseUser.uid, updated);
+        } catch (err) {
+          console.error('Cloud sendReminder failed:', err);
+        }
       }
       showToast(
-        'Payment Reminder Sent',
-        `SMS & Portal alert sent to ${target.guardianName} (${target.guardianPhone})`,
+        tr.toastReminderSentTitle,
+        `${target.guardianName} (${target.guardianPhone})`,
         'info'
       );
     },
-    [authMode, firebaseUser, showToast, students]
+    [authMode, firebaseUser, getActiveTranslations, showToast, students]
   );
 
   const recordPayment = useCallback(
@@ -514,25 +593,32 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       amount: number;
       method: PaymentMethod;
     }): Promise<PaymentRecord | null> => {
+      const tr = getActiveTranslations();
       const student = students.find((s) => s.id === input.studentId);
-      if (!student || input.amount <= 0) return null;
+      const numericAmount = Number(input.amount);
+      if (!student || !Number.isFinite(numericAmount) || numericAmount <= 0) return null;
 
-      const remaining = Math.max(0, student.amountOwed - input.amount);
+      const remaining = Math.max(0, student.amountOwed - numericAmount);
       const nextStatus: FeeStatus = remaining === 0 ? 'Paid' : 'Partial';
       const dateLabel = new Date().toLocaleDateString('en-US', {
         month: 'short',
         day: '2-digit',
         year: 'numeric',
       });
-      const receiptNum = `REC-2025-${String(842 + payments.length).padStart(4, '0')}`;
+      const nextReceiptNum = nextSequenceNumber(
+        payments.map((p) => p.receiptNumber),
+        /REC-\d+-(\d+)/,
+        841
+      );
+      const receiptNum = `REC-2025-${String(nextReceiptNum).padStart(4, '0')}`;
       const newPayment: PaymentRecord = {
-        id: `pay-${Date.now()}`,
+        id: `pay-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         receiptNumber: receiptNum,
         studentId: student.id,
         studentName: student.name,
         grade: `${student.grade}${student.section}`,
         feeType: input.feeType,
-        amount: input.amount,
+        amount: numericAmount,
         method: input.method,
         dateLabel,
         status: nextStatus,
@@ -550,14 +636,53 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setStudents((prev) => prev.map((s) => (s.id === student.id ? updatedStudent : s)));
 
       if (firebaseUser && authMode === 'firebase') {
-        await createPaymentCloud(firebaseUser.uid, newPayment);
-        await updateStudentCloud(firebaseUser.uid, updatedStudent);
+        try {
+          await createPaymentCloud(firebaseUser.uid, newPayment);
+          await updateStudentCloud(firebaseUser.uid, updatedStudent);
+        } catch (err) {
+          console.error('Cloud recordPayment failed:', err);
+          showToast(
+            tr.toastPaymentRecordedTitle,
+            `${receiptNum} • $${numericAmount.toFixed(2)} (${tr.localDevice})`,
+            'warning'
+          );
+          return newPayment;
+        }
       }
 
-      showToast('Payment Recorded', `${receiptNum} • $${input.amount.toFixed(2)} for ${student.name}`, 'success');
+      showToast(
+        tr.toastPaymentRecordedTitle,
+        `${receiptNum} • $${numericAmount.toFixed(2)} • ${student.name}`,
+        'success'
+      );
       return newPayment;
     },
-    [authMode, firebaseUser, payments.length, showToast, students]
+    [authMode, firebaseUser, getActiveTranslations, payments, showToast, students]
+  );
+
+  const deletePayment = useCallback(
+    async (paymentId: string) => {
+      const tr = getActiveTranslations();
+      const target = payments.find((p) => p.id === paymentId);
+      setPayments((prev) => prev.filter((p) => p.id !== paymentId));
+
+      if (firebaseUser && authMode === 'firebase') {
+        try {
+          await deletePaymentCloud(firebaseUser.uid, paymentId);
+        } catch (err) {
+          console.error('Cloud deletePayment failed:', err);
+          showToast(tr.toastPaymentDeletedTitle, target?.receiptNumber || '', 'warning');
+          return;
+        }
+      }
+
+      showToast(
+        tr.toastPaymentDeletedTitle,
+        target ? `${target.receiptNumber} • $${target.amount.toFixed(2)}` : undefined,
+        'info'
+      );
+    },
+    [authMode, firebaseUser, getActiveTranslations, payments, showToast]
   );
 
   const assignBusRider = useCallback(
@@ -567,21 +692,26 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       busStop: string;
       busFeeStatus: BusFeeStatus;
     }) => {
+      const tr = getActiveTranslations();
       const student = students.find((s) => s.id === input.studentId);
       if (!student) return;
       const updated: StudentRecord = {
         ...student,
         busRouteId: input.busRouteId,
-        busStop: input.busRouteId ? input.busStop : 'No Bus Assigned',
+        busStop: input.busRouteId ? input.busStop.trim() || 'Main Gate Stop' : 'No Bus Assigned',
         busFeeStatus: input.busRouteId ? input.busFeeStatus : 'None',
       };
       setStudents((prev) => prev.map((s) => (s.id === student.id ? updated : s)));
       if (firebaseUser && authMode === 'firebase') {
-        await updateStudentCloud(firebaseUser.uid, updated);
+        try {
+          await updateStudentCloud(firebaseUser.uid, updated);
+        } catch (err) {
+          console.error('Cloud assignBusRider failed:', err);
+        }
       }
-      showToast('Bus Assignment Updated', `${student.name} updated successfully`, 'success');
+      showToast(tr.toastBusUpdatedTitle, student.name, 'success');
     },
-    [authMode, firebaseUser, showToast, students]
+    [authMode, firebaseUser, getActiveTranslations, showToast, students]
   );
 
   const saveClassAttendance = useCallback(
@@ -595,6 +725,7 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       totalCount: number;
       notableItems: string[];
     }) => {
+      const tr = getActiveTranslations();
       const cls = classes.find((c) => c.id === input.classId);
       if (!cls) return;
 
@@ -604,7 +735,7 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
         lateCount: input.lateCount,
         absentCount: input.absentCount,
         attendanceTaken: true,
-        deadline: 'Completed',
+        deadline: tr.completedStatus,
       };
       setClasses((prev) => prev.map((c) => (c.id === input.classId ? updatedCls : c)));
 
@@ -632,21 +763,26 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       });
 
       if (firebaseUser && authMode === 'firebase') {
-        await updateClassAttendanceCloud(firebaseUser.uid, updatedCls);
-        await saveAttendanceSessionCloud(firebaseUser.uid, sessionRecord, Boolean(existingSession));
+        try {
+          await updateClassAttendanceCloud(firebaseUser.uid, updatedCls);
+          await saveAttendanceSessionCloud(firebaseUser.uid, sessionRecord, Boolean(existingSession));
+        } catch (err) {
+          console.error('Cloud saveClassAttendance failed:', err);
+        }
       }
 
       showToast(
-        'Attendance Saved',
-        `${cls.grade} ${cls.section} • ${input.presentCount} present, ${input.lateCount} late, ${input.absentCount} absent`,
+        tr.toastAttendanceSavedTitle,
+        `${cls.grade} ${cls.section} • ${input.presentCount} ${tr.present}, ${input.lateCount} ${tr.late}, ${input.absentCount} ${tr.absent}`,
         'success'
       );
     },
-    [attendanceSessions, authMode, classes, firebaseUser, showToast]
+    [attendanceSessions, authMode, classes, firebaseUser, getActiveTranslations, showToast]
   );
 
   const downloadCsv = useCallback(
     (filename: string, headers: string[], rows: (string | number)[][]) => {
+      const tr = getActiveTranslations();
       const escape = (val: string | number) => {
         const str = String(val).replace(/"/g, '""');
         return `"${str}"`;
@@ -661,9 +797,9 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast('Export Complete', `Downloaded ${filename}`, 'info');
+      showToast(tr.toastExportCompleteTitle, filename, 'info');
     },
-    [showToast]
+    [getActiveTranslations, showToast]
   );
 
   const t = TRANSLATIONS[preferences.language] ?? TRANSLATIONS.en;
@@ -706,8 +842,10 @@ export const MadrasaProvider: React.FC<{ children: React.ReactNode }> = ({ child
     updateProfilePreferences,
     addStudent,
     updateStudent,
+    deleteStudent,
     sendReminder,
     recordPayment,
+    deletePayment,
     assignBusRider,
     saveClassAttendance,
     downloadCsv,

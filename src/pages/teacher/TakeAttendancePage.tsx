@@ -1,12 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { DESIGN_ASSETS } from '../../data/seedData';
+import { motion } from 'motion/react';
+import { translateGradeLabel, translateSectionLabel } from '../../i18n';
 import { useMadrasa } from '../../context/MadrasaContext';
 import { AttendanceMark } from '../../types';
 import { ResilientImage } from '../../components/ResilientImage';
+import { Scene3DEmblem } from '../../components/Scene3DEmblem';
 
 export const TakeAttendancePage: React.FC = () => {
   const {
     t,
+    preferences,
     classes,
     students,
     attendanceSessions,
@@ -70,9 +73,9 @@ export const TakeAttendancePage: React.FC = () => {
       const notableItems: string[] = [];
       for (const stu of classRoster) {
         if (marks[stu.id] === 'absent') {
-          notableItems.push(`${stu.name} — Absent (Guardian Notified) | Portal alert queued`);
+          notableItems.push(`${stu.name} — ${t.absent}`);
         } else if (marks[stu.id] === 'late') {
-          notableItems.push(`${stu.name} — Late Check-in | Recorded during morning roll call`);
+          notableItems.push(`${stu.name} — ${t.late}`);
         }
       }
       await saveClassAttendance({
@@ -94,18 +97,18 @@ export const TakeAttendancePage: React.FC = () => {
   return (
     <div className="space-y-6 pb-24">
       {/* Header & Session Progress */}
-      <section className="glass-card rounded-3xl p-6 space-y-5">
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card rounded-3xl p-6 space-y-5"
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <ResilientImage
-              src={DESIGN_ASSETS.takeAttendanceClipboard}
-              alt="Take Attendance"
-              className="w-14 h-14 rounded-2xl object-contain shrink-0"
-              fallbackIcon="how_to_reg"
-            />
+            <Scene3DEmblem kind="rollcall" className="w-14 h-14" liteMode={preferences.liteMode} />
             <div>
               <h1 className="font-display text-2xl font-extrabold text-on-surface">
-                {activeClass?.grade} • {activeClass?.section}
+                {activeClass ? translateGradeLabel(activeClass.grade, t) : ''} •{' '}
+                {activeClass ? translateSectionLabel(activeClass.section, t) : ''}
               </h1>
               <p className="text-xs text-on-surface-variant mt-0.5">
                 {activeClass?.subject} · {activeClass?.room}
@@ -121,7 +124,8 @@ export const TakeAttendancePage: React.FC = () => {
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.grade} • {c.section} ({c.subject})
+                  {translateGradeLabel(c.grade, t)} • {translateSectionLabel(c.section, t)} (
+                  {c.subject})
                 </option>
               ))}
             </select>
@@ -139,12 +143,19 @@ export const TakeAttendancePage: React.FC = () => {
         <div className="p-4 rounded-2xl bg-surface-container-high/50 border border-outline-variant/25 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span className="text-on-surface tabular-nums">
-              Roll Call Progress: {markedCount} / {classRoster.length} marked ({progressPct}%)
+              {t.rollCallProgress}: {markedCount} / {classRoster.length} {t.markedWord} ({progressPct}
+              %)
             </span>
             <div className="flex items-center gap-4 tabular-nums">
-              <span className="text-emerald-400">{presentCount} {t.present}</span>
-              <span className="text-amber-400">{lateCount} {t.late}</span>
-              <span className="text-rose-400">{absentCount} {t.absent}</span>
+              <span className="text-emerald-400">
+                {presentCount} {t.present}
+              </span>
+              <span className="text-amber-400">
+                {lateCount} {t.late}
+              </span>
+              <span className="text-rose-400">
+                {absentCount} {t.absent}
+              </span>
             </div>
           </div>
           <div className="h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
@@ -154,7 +165,7 @@ export const TakeAttendancePage: React.FC = () => {
             />
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Student Roster Rows */}
       <section className="glass-card rounded-3xl p-4 sm:p-6 space-y-3">
@@ -237,7 +248,7 @@ export const TakeAttendancePage: React.FC = () => {
             className="gold-glow-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-60"
           >
             <span className="material-symbols-outlined text-lg">save</span>
-            <span>{saving ? 'Saving...' : t.saveAttendance}</span>
+            <span>{saving ? t.saving : t.saveAttendance}</span>
           </button>
         </div>
       </div>

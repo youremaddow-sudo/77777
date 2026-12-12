@@ -1,17 +1,29 @@
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { DESIGN_ASSETS, INITIAL_PAYMENTS } from '../../data/seedData';
+import { translateFeeStatus, translateFeeType, translatePaymentMethod } from '../../i18n';
 import { useMadrasa } from '../../context/MadrasaContext';
 import { FeeStatus, FeeType } from '../../types';
 import { ResilientImage } from '../../components/ResilientImage';
 
 export const FeesPage: React.FC = () => {
-  const { payments, students, globalSearch, setGlobalSearch, setActiveModal } = useMadrasa();
+  const {
+    t,
+    preferences,
+    payments,
+    students,
+    globalSearch,
+    setGlobalSearch,
+    setActiveModal,
+    deletePayment,
+  } = useMadrasa();
   const [statusFilter, setStatusFilter] = useState<'All' | FeeStatus>('All');
   const [typeFilter, setTypeFilter] = useState<'All Types' | FeeType>('All Types');
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   const initialSum = INITIAL_PAYMENTS.reduce((s, p) => s + p.amount, 0);
   const currentSum = payments.reduce((s, p) => s + p.amount, 0);
-  const monthlyTotal = 48250 + Math.max(0, currentSum - initialSum);
+  const monthlyTotal = Math.max(0, 48250 + (currentSum - initialSum));
 
   const paidCount = students.filter((s) => s.feeStatus === 'Paid').length;
   const partialCount = students.filter((s) => s.feeStatus === 'Partial').length;
@@ -34,58 +46,72 @@ export const FeesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Summary Header Card */}
-      <section className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+      >
         <div className="flex items-center gap-4">
           <ResilientImage
             src={DESIGN_ASSETS.feesLedger}
-            alt="Fees & Payments Ledger"
-            className="w-16 h-16 rounded-2xl object-contain shrink-0"
+            alt={t.navFees}
+            className="w-16 h-16 rounded-2xl object-cover shrink-0"
             fallbackIcon="receipt_long"
+            enable3D
+            liteMode={preferences.liteMode}
           />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
-              Monthly Collection Total
+              {t.monthlyCollectionTotal}
             </p>
             <h1 className="font-display text-3xl font-extrabold text-on-surface tabular-nums mt-0.5">
               ${monthlyTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </h1>
             <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-semibold">
-              <span className="text-emerald-400 tabular-nums">{paidCount} Paid</span>
+              <span className="text-emerald-400 tabular-nums">
+                {paidCount} {t.statusPaid}
+              </span>
               <span className="text-on-surface-variant">•</span>
-              <span className="text-amber-400 tabular-nums">{partialCount} Partial</span>
+              <span className="text-amber-400 tabular-nums">
+                {partialCount} {t.statusPartial}
+              </span>
               <span className="text-on-surface-variant">•</span>
-              <span className="text-error tabular-nums">{overdueCount} Overdue</span>
+              <span className="text-error tabular-nums">
+                {overdueCount} {t.statusOverdue}
+              </span>
             </div>
           </div>
         </div>
 
-        <button
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
           type="button"
           onClick={() => setActiveModal({ type: 'record-payment' })}
           className="gold-glow-btn px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 self-start lg:self-auto cursor-pointer"
         >
           <span className="material-symbols-outlined text-lg">add_card</span>
-          <span>Record Payment</span>
-        </button>
-      </section>
+          <span>{t.recordPayment}</span>
+        </motion.button>
+      </motion.section>
 
       {/* Filters & Receipt Table */}
       <section className="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Status Tabs */}
-          <div className="inline-flex items-center p-1 rounded-full bg-surface-container-lowest/70 border border-outline-variant/40 self-start">
+          <div className="inline-flex items-center p-1 rounded-full bg-surface-container-lowest/70 border border-outline-variant/40 self-start overflow-x-auto max-w-full">
             {(['All', 'Paid', 'Partial', 'Overdue'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setStatusFilter(tab)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   statusFilter === tab
                     ? 'bg-primary text-on-primary shadow-sm'
                     : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
-                {tab}
+                {tab === 'All' ? t.statusAll : translateFeeStatus(tab, t)}
               </button>
             ))}
           </div>
@@ -96,10 +122,10 @@ export const FeesPage: React.FC = () => {
               onChange={(e) => setTypeFilter(e.target.value as 'All Types' | FeeType)}
               className="px-4 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-xs font-bold text-on-surface focus:outline-none focus:border-primary"
             >
-              <option value="All Types">All Types</option>
-              <option value="Tuition">Tuition</option>
-              <option value="School Bus">School Bus</option>
-              <option value="Uniform & Books">Uniform & Books</option>
+              <option value="All Types">{t.allTypes}</option>
+              <option value="Tuition">{t.feeTuition}</option>
+              <option value="School Bus">{t.feeSchoolBus}</option>
+              <option value="Uniform & Books">{t.feeUniformBooks}</option>
             </select>
 
             <div className="relative w-full sm:w-64">
@@ -110,7 +136,7 @@ export const FeesPage: React.FC = () => {
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Search receipt or student..."
+                placeholder={t.searchReceiptPlaceholder}
                 className="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-xs text-on-surface focus:outline-none focus:border-primary"
               />
             </div>
@@ -118,17 +144,17 @@ export const FeesPage: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[740px]">
+          <table className="w-full text-left border-collapse min-w-[780px]">
             <thead>
               <tr className="border-b border-outline-variant/30 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                <th className="py-3 px-3">Receipt #</th>
-                <th className="py-3 px-3">Student & Grade</th>
-                <th className="py-3 px-3">Fee Type</th>
-                <th className="py-3 px-3">Amount</th>
-                <th className="py-3 px-3">Method</th>
-                <th className="py-3 px-3">Date</th>
-                <th className="py-3 px-3">Status</th>
-                <th className="py-3 px-3 text-right">Receipt</th>
+                <th className="py-3 px-3">{t.colReceiptNo}</th>
+                <th className="py-3 px-3">{t.colStudentGrade}</th>
+                <th className="py-3 px-3">{t.colFeeType}</th>
+                <th className="py-3 px-3">{t.colAmount}</th>
+                <th className="py-3 px-3">{t.colMethod}</th>
+                <th className="py-3 px-3">{t.colDate}</th>
+                <th className="py-3 px-3">{t.colStatus}</th>
+                <th className="py-3 px-3 text-right">{t.colReceipt}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/20 text-sm">
@@ -142,12 +168,14 @@ export const FeesPage: React.FC = () => {
                     <p className="text-xs text-on-surface-variant">{pay.grade}</p>
                   </td>
                   <td className="py-3.5 px-3 text-xs font-semibold text-on-surface">
-                    {pay.feeType}
+                    {translateFeeType(pay.feeType, t)}
                   </td>
                   <td className="py-3.5 px-3 font-display font-extrabold text-on-surface tabular-nums">
                     ${pay.amount.toFixed(2)}
                   </td>
-                  <td className="py-3.5 px-3 text-xs text-on-surface-variant">{pay.method}</td>
+                  <td className="py-3.5 px-3 text-xs text-on-surface-variant">
+                    {translatePaymentMethod(pay.method, t)}
+                  </td>
                   <td className="py-3.5 px-3 text-xs text-on-surface-variant">{pay.dateLabel}</td>
                   <td className="py-3.5 px-3">
                     <span
@@ -159,25 +187,57 @@ export const FeesPage: React.FC = () => {
                           : 'bg-error/15 text-error'
                       }`}
                     >
-                      {pay.status}
+                      {translateFeeStatus(pay.status, t)}
                     </span>
                   </td>
                   <td className="py-3.5 px-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => setActiveModal({ type: 'receipt', paymentId: pay.id })}
-                      className="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-primary/20 text-xs font-bold text-on-surface hover:text-primary transition-colors inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-sm">receipt</span>
-                      <span>View</span>
-                    </button>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModal({ type: 'receipt', paymentId: pay.id })}
+                        className="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-primary/20 text-xs font-bold text-on-surface hover:text-primary transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-sm">receipt</span>
+                        <span>{t.viewBtn}</span>
+                      </button>
+                      {confirmingId === pay.id ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              void deletePayment(pay.id);
+                              setConfirmingId(null);
+                            }}
+                            className="px-2.5 py-1.5 rounded-full bg-error text-on-error text-xs font-bold cursor-pointer"
+                          >
+                            {t.confirmDelete}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmingId(null)}
+                            className="px-2.5 py-1.5 rounded-full bg-surface-container-high text-xs font-bold text-on-surface-variant cursor-pointer"
+                          >
+                            {t.cancel}
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmingId(pay.id)}
+                          className="p-1.5 rounded-full bg-error/10 hover:bg-error/25 text-error transition-colors cursor-pointer"
+                          title={t.deleteLabel}
+                        >
+                          <span className="material-symbols-outlined text-base">delete</span>
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={8} className="py-10 text-center text-sm text-on-surface-variant">
-                    No fee transactions match your filters.
+                    {t.noTransactionsMatch}
                   </td>
                 </tr>
               )}

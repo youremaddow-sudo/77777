@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LayoutShell } from './components/LayoutShell';
 import { LoginScreen } from './components/LoginScreen';
@@ -19,10 +20,6 @@ import { TeacherSettingsPage } from './pages/teacher/TeacherSettingsPage';
 
 const MadrasaRouter: React.FC = () => {
   const { isAuthenticated, preferences, adminRoute, teacherRoute } = useMadrasa();
-
-  if (!isAuthenticated) {
-    return <LoginScreen />;
-  }
 
   const renderAdminScreen = () => {
     switch (adminRoute) {
@@ -62,11 +59,30 @@ const MadrasaRouter: React.FC = () => {
     }
   };
 
+  const activeRouteKey =
+    preferences.portalRole === 'teacher' ? `teacher-${teacherRoute}` : `admin-${adminRoute}`;
+
   return (
-    <LayoutShell>
-      {preferences.portalRole === 'teacher' ? renderTeacherScreen() : renderAdminScreen()}
-      <ModalsHost />
-    </LayoutShell>
+    <MotionConfig reducedMotion={preferences.liteMode ? 'always' : 'user'}>
+      {!isAuthenticated ? (
+        <LoginScreen />
+      ) : (
+        <LayoutShell>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeRouteKey}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {preferences.portalRole === 'teacher' ? renderTeacherScreen() : renderAdminScreen()}
+            </motion.div>
+          </AnimatePresence>
+          <ModalsHost />
+        </LayoutShell>
+      )}
+    </MotionConfig>
   );
 };
 

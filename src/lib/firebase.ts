@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocFromServer,
@@ -436,26 +437,31 @@ export async function saveUserPreferencesCloud(uid: string, prefs: UserPreferenc
   }
 }
 
+function sanitizeIdCode(val: string, fallback: string): string {
+  const cleaned = val.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 40);
+  return cleaned || fallback;
+}
+
 export async function createStudentCloud(uid: string, student: StudentRecord): Promise<void> {
   const path = `schools/${uid}/students/${student.id}`;
   try {
     await setDoc(doc(db, 'schools', uid, 'students', student.id), {
       ownerId: uid,
       schoolId: uid,
-      studentCode: student.studentCode,
-      name: student.name,
-      grade: student.grade,
-      section: student.section,
+      studentCode: sanitizeIdCode(student.studentCode, `MDR-${Date.now()}`),
+      name: (student.name || 'Student').trim().slice(0, 120) || 'Student',
+      grade: (student.grade || 'Grade 1').trim().slice(0, 40) || 'Grade 1',
+      section: (student.section || 'A').trim().slice(0, 20) || 'A',
       feeStatus: student.feeStatus,
-      amountOwed: student.amountOwed,
-      daysLate: student.daysLate,
-      lastReminderDate: student.lastReminderDate,
-      busRouteId: student.busRouteId,
-      busStop: student.busStop,
+      amountOwed: Math.min(100000, Math.max(0, Number(student.amountOwed) || 0)),
+      daysLate: Math.min(3650, Math.max(0, Number(student.daysLate) || 0)),
+      lastReminderDate: (student.lastReminderDate || '—').slice(0, 40),
+      busRouteId: (student.busRouteId || '').slice(0, 40),
+      busStop: (student.busStop || 'No Bus Assigned').slice(0, 120),
       busFeeStatus: student.busFeeStatus,
-      guardianName: student.guardianName,
-      guardianPhone: student.guardianPhone,
-      avatarUrl: student.avatarUrl,
+      guardianName: (student.guardianName || 'Guardian').trim().slice(0, 120) || 'Guardian',
+      guardianPhone: (student.guardianPhone || '').trim().slice(0, 40),
+      avatarUrl: (student.avatarUrl || '').slice(0, 500),
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
@@ -468,23 +474,32 @@ export async function updateStudentCloud(uid: string, student: StudentRecord): P
   const path = `schools/${uid}/students/${student.id}`;
   try {
     await updateDoc(doc(db, 'schools', uid, 'students', student.id), {
-      name: student.name,
-      grade: student.grade,
-      section: student.section,
+      name: (student.name || 'Student').trim().slice(0, 120) || 'Student',
+      grade: (student.grade || 'Grade 1').trim().slice(0, 40) || 'Grade 1',
+      section: (student.section || 'A').trim().slice(0, 20) || 'A',
       feeStatus: student.feeStatus,
-      amountOwed: student.amountOwed,
-      daysLate: student.daysLate,
-      lastReminderDate: student.lastReminderDate,
-      busRouteId: student.busRouteId,
-      busStop: student.busStop,
+      amountOwed: Math.min(100000, Math.max(0, Number(student.amountOwed) || 0)),
+      daysLate: Math.min(3650, Math.max(0, Number(student.daysLate) || 0)),
+      lastReminderDate: (student.lastReminderDate || '—').slice(0, 40),
+      busRouteId: (student.busRouteId || '').slice(0, 40),
+      busStop: (student.busStop || 'No Bus Assigned').slice(0, 120),
       busFeeStatus: student.busFeeStatus,
-      guardianName: student.guardianName,
-      guardianPhone: student.guardianPhone,
-      avatarUrl: student.avatarUrl,
+      guardianName: (student.guardianName || 'Guardian').trim().slice(0, 120) || 'Guardian',
+      guardianPhone: (student.guardianPhone || '').trim().slice(0, 40),
+      avatarUrl: (student.avatarUrl || '').slice(0, 500),
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteStudentCloud(uid: string, studentId: string): Promise<void> {
+  const path = `schools/${uid}/students/${studentId}`;
+  try {
+    await deleteDoc(doc(db, 'schools', uid, 'students', studentId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
 
@@ -494,20 +509,29 @@ export async function createPaymentCloud(uid: string, payment: PaymentRecord): P
     await setDoc(doc(db, 'schools', uid, 'payments', payment.id), {
       ownerId: uid,
       schoolId: uid,
-      receiptNumber: payment.receiptNumber,
+      receiptNumber: sanitizeIdCode(payment.receiptNumber, `REC-${Date.now()}`),
       studentId: payment.studentId,
-      studentName: payment.studentName,
-      grade: payment.grade,
+      studentName: (payment.studentName || 'Student').trim().slice(0, 120) || 'Student',
+      grade: (payment.grade || 'Grade 1').trim().slice(0, 40) || 'Grade 1',
       feeType: payment.feeType,
-      amount: payment.amount,
+      amount: Math.min(100000, Math.max(0.01, Number(payment.amount) || 1)),
       method: payment.method,
-      dateLabel: payment.dateLabel,
+      dateLabel: (payment.dateLabel || 'Today').slice(0, 40),
       status: payment.status,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+export async function deletePaymentCloud(uid: string, paymentId: string): Promise<void> {
+  const path = `schools/${uid}/payments/${paymentId}`;
+  try {
+    await deleteDoc(doc(db, 'schools', uid, 'payments', paymentId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
 

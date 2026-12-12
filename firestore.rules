@@ -327,7 +327,7 @@ service cloud.firestore {
               'amount', 'method', 'dateLabel', 'status', 'updatedAt'
             ]))
           );
-        allow delete: if isValidId(schoolId) && isValidId(paymentId) && isAdmin();
+        allow delete: if isValidId(schoolId) && isValidId(paymentId) && (isSchoolOwner(schoolId) || isAdmin());
       }
 
       match /busRoutes/{routeId} {

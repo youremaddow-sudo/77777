@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import { DESIGN_ASSETS } from '../../data/seedData';
 import { LANGUAGE_LABELS } from '../../i18n';
 import { useMadrasa } from '../../context/MadrasaContext';
 import { LanguageCode } from '../../types';
 import { ResilientImage } from '../../components/ResilientImage';
+import { Scene3DEmblem } from '../../components/Scene3DEmblem';
 
 export const SettingsPage: React.FC = () => {
   const {
     t,
+    workspace,
     preferences,
     authMode,
     firebaseUser,
@@ -25,12 +28,18 @@ export const SettingsPage: React.FC = () => {
   const [phone, setPhone] = useState(preferences.phone);
   const [saving, setSaving] = useState(false);
 
+  useEffect(() => {
+    setDisplayName(preferences.displayName);
+    setEmail(preferences.email);
+    setPhone(preferences.phone);
+  }, [preferences.displayName, preferences.email, preferences.phone]);
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     try {
       await updateProfilePreferences({ displayName, email, phone });
-      showToast('Settings Saved', 'Admin profile and workspace preferences updated', 'success');
+      showToast(t.toastSettingsSavedTitle, displayName, 'success');
     } finally {
       setSaving(false);
     }
@@ -39,22 +48,19 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Header Banner */}
-      <section className="glass-card rounded-3xl p-6 flex items-center gap-4">
-        <ResilientImage
-          src={DESIGN_ASSETS.settingsGears}
-          alt="System Settings"
-          className="w-16 h-16 rounded-2xl object-contain shrink-0"
-          fallbackIcon="settings"
-        />
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card rounded-3xl p-6 flex items-center gap-4"
+      >
+        <Scene3DEmblem kind="settings" className="w-16 h-16" liteMode={preferences.liteMode} />
         <div>
           <h1 className="font-display text-2xl font-extrabold text-on-surface">
-            System & Profile Settings
+            {t.adminSettingsTitle}
           </h1>
-          <p className="text-sm text-on-surface-variant mt-0.5">
-            Configure localization, display theme, device performance, and administrative contact info
-          </p>
+          <p className="text-sm text-on-surface-variant mt-0.5">{t.adminSettingsSubtitle}</p>
         </div>
-      </section>
+      </motion.section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Preferences */}
@@ -144,7 +150,7 @@ export const SettingsPage: React.FC = () => {
           <div className="p-4 rounded-2xl bg-surface-container-lowest/60 border border-outline-variant/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                Cloud Persistence
+                {t.cloudPersistence}
               </span>
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
@@ -153,12 +159,13 @@ export const SettingsPage: React.FC = () => {
                     : 'bg-primary/15 text-primary'
                 }`}
               >
-                {authMode === 'firebase' ? 'Firestore Synced' : 'Local Device'}
+                {authMode === 'firebase' ? t.firestoreSynced : t.localDevice}
               </span>
             </div>
             {authMode === 'firebase' && firebaseUser ? (
               <p className="text-xs text-on-surface-variant">
-                Signed in with Google as <span className="font-bold text-on-surface">{firebaseUser.email}</span>.
+                {t.signedInGoogleAs}{' '}
+                <span className="font-bold text-on-surface">{firebaseUser.email}</span>.
               </p>
             ) : (
               <button
@@ -167,7 +174,7 @@ export const SettingsPage: React.FC = () => {
                 className="w-full py-2 px-3 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-base text-primary">cloud_sync</span>
-                <span>Connect Google Cloud Sync</span>
+                <span>{t.connectGoogleSync}</span>
               </button>
             )}
           </div>
@@ -184,14 +191,16 @@ export const SettingsPage: React.FC = () => {
             />
             <div>
               <h2 className="font-display text-lg font-bold text-on-surface">{displayName}</h2>
-              <p className="text-xs text-primary font-bold">Principal & Bursar · Madrasa Academy</p>
+              <p className="text-xs text-primary font-bold">
+                {t.principalRoleTitle} · {workspace.name}
+              </p>
             </div>
           </div>
 
           <form onSubmit={(e) => void handleSave(e)} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                Full Name
+                {t.fullNameLabel}
               </label>
               <input
                 type="text"
@@ -204,7 +213,7 @@ export const SettingsPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                  Institutional Email
+                  {t.institutionalEmailLabel}
                 </label>
                 <input
                   type="email"
@@ -216,10 +225,10 @@ export const SettingsPage: React.FC = () => {
 
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                  Phone Number
+                  {t.phoneNumberLabel}
                 </label>
                 <input
-                  type="text"
+                  type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
@@ -242,7 +251,7 @@ export const SettingsPage: React.FC = () => {
                 disabled={saving}
                 className="gold-glow-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer disabled:opacity-60"
               >
-                {saving ? 'Saving...' : t.saveChanges}
+                {saving ? t.saving : t.saveChanges}
               </button>
             </div>
           </form>

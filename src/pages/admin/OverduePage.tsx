@@ -1,11 +1,26 @@
 import React, { useMemo } from 'react';
-import { DESIGN_ASSETS } from '../../data/seedData';
+import { motion } from 'motion/react';
+import { translateGradeLabel, translateSectionLabel } from '../../i18n';
 import { useMadrasa } from '../../context/MadrasaContext';
+import {
+  buildGuardianWhatsAppMessage,
+  buildWhatsAppHref,
+  normalizeTelHref,
+} from '../../utils/contactLinks';
 import { ResilientImage } from '../../components/ResilientImage';
+import { Scene3DEmblem } from '../../components/Scene3DEmblem';
 
 export const OverduePage: React.FC = () => {
-  const { students, globalSearch, sendReminder, setActiveModal, downloadCsv, showToast } =
-    useMadrasa();
+  const {
+    t,
+    preferences,
+    workspace,
+    students,
+    globalSearch,
+    sendReminder,
+    setActiveModal,
+    downloadCsv,
+  } = useMadrasa();
 
   const overdueList = useMemo(() => {
     const q = globalSearch.trim().toLowerCase();
@@ -26,7 +41,16 @@ export const OverduePage: React.FC = () => {
   const handleExportCsv = () => {
     downloadCsv(
       'madrasa-overdue-fees.csv',
-      ['Student ID', 'Student Name', 'Grade', 'Guardian', 'Phone', 'Days Late', 'Amount Owed ($)', 'Last Reminder'],
+      [
+        t.colStudentId,
+        t.colStudent,
+        t.colGrade,
+        t.colGuardian,
+        t.phoneNumberLabel,
+        t.colDaysLate,
+        t.colAmountOwed,
+        t.colLastReminder,
+      ],
       overdueList.map((s) => [
         s.studentCode,
         s.name,
@@ -43,23 +67,22 @@ export const OverduePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Summary Card */}
-      <section className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card rounded-3xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+      >
         <div className="flex items-center gap-4">
-          <ResilientImage
-            src={DESIGN_ASSETS.overdueHourglass}
-            alt="Overdue Accounts"
-            className="w-16 h-16 rounded-2xl object-contain shrink-0"
-            fallbackIcon="hourglass_top"
-          />
+          <Scene3DEmblem kind="overdue" className="w-16 h-16" liteMode={preferences.liteMode} />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-error">
-              Outstanding Arrears
+              {t.outstandingArrears}
             </p>
             <h1 className="font-display text-3xl font-extrabold text-on-surface tabular-nums mt-0.5">
               ${totalOverdueAmount.toLocaleString()}
             </h1>
             <p className="text-xs text-on-surface-variant mt-1 tabular-nums">
-              {overdueList.length} students with pending balances · Sorted by highest balance
+              {overdueList.length} {t.overdueSummarySubtitle}
             </p>
           </div>
         </div>
@@ -71,120 +94,138 @@ export const OverduePage: React.FC = () => {
             className="px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-xs sm:text-sm font-bold text-on-surface flex items-center gap-2 cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg text-primary">download</span>
-            <span>Export CSV</span>
+            <span>{t.exportCsv}</span>
           </button>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => setActiveModal({ type: 'record-payment' })}
             className="gold-glow-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer"
           >
             <span className="material-symbols-outlined text-lg">payments</span>
-            <span>Record Payment</span>
-          </button>
+            <span>{t.recordPayment}</span>
+          </motion.button>
         </div>
-      </section>
+      </motion.section>
 
       {/* Overdue Table */}
       <section className="glass-card rounded-3xl p-5 sm:p-6">
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse min-w-[780px]">
+          <table className="w-full text-left border-collapse min-w-[840px]">
             <thead>
               <tr className="border-b border-outline-variant/30 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                <th className="py-3 px-3">Student & Grade</th>
-                <th className="py-3 px-3">Guardian</th>
-                <th className="py-3 px-3">Days Late</th>
-                <th className="py-3 px-3">Amount Owed</th>
-                <th className="py-3 px-3">Last Reminder</th>
-                <th className="py-3 px-3 text-right">Follow-Up Actions</th>
+                <th className="py-3 px-3">{t.colStudentGrade}</th>
+                <th className="py-3 px-3">{t.colGuardian}</th>
+                <th className="py-3 px-3">{t.colDaysLate}</th>
+                <th className="py-3 px-3">{t.colAmountOwed}</th>
+                <th className="py-3 px-3">{t.colLastReminder}</th>
+                <th className="py-3 px-3 text-right">{t.colFollowupActions}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/20 text-sm">
-              {overdueList.map((stu) => (
-                <tr key={stu.id} className="hover:bg-surface-container-high/35 transition-colors">
-                  <td className="py-4 px-3">
-                    <div className="flex items-center gap-3">
-                      <ResilientImage
-                        src={stu.avatarUrl}
-                        alt={stu.name}
-                        className="w-9 h-9 rounded-full object-cover border border-error/30 shrink-0"
-                        fallbackText={stu.name}
-                      />
-                      <div>
+              {overdueList.map((stu) => {
+                const telUrl = normalizeTelHref(stu.guardianPhone);
+                const whatsappUrl = buildWhatsAppHref(
+                  stu.guardianPhone,
+                  buildGuardianWhatsAppMessage({
+                    language: preferences.language,
+                    guardianName: stu.guardianName,
+                    studentName: stu.name,
+                    amountOwed: stu.amountOwed,
+                    schoolName: workspace.name,
+                  })
+                );
+
+                return (
+                  <tr key={stu.id} className="hover:bg-surface-container-high/35 transition-colors">
+                    <td className="py-4 px-3">
+                      <div className="flex items-center gap-3">
+                        <ResilientImage
+                          src={stu.avatarUrl}
+                          alt={stu.name}
+                          className="w-9 h-9 rounded-full object-cover border border-error/30 shrink-0"
+                          fallbackText={stu.name}
+                        />
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => setActiveModal({ type: 'student-profile', studentId: stu.id })}
+                            className="font-bold text-on-surface hover:text-primary cursor-pointer"
+                          >
+                            {stu.name}
+                          </button>
+                          <p className="text-xs text-on-surface-variant">
+                            {translateGradeLabel(stu.grade, t)} · {translateSectionLabel(stu.section, t)}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-4 px-3">
+                      <p className="font-semibold text-on-surface">{stu.guardianName}</p>
+                      <p className="font-mono text-xs text-on-surface-variant">{stu.guardianPhone}</p>
+                    </td>
+                    <td className="py-4 px-3">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums ${
+                          stu.daysLate >= 20
+                            ? 'bg-error/15 text-error'
+                            : 'bg-amber-500/15 text-amber-400'
+                        }`}
+                      >
+                        {stu.daysLate} {t.daysWord}
+                      </span>
+                    </td>
+                    <td className="py-4 px-3 font-display font-extrabold text-error tabular-nums">
+                      ${stu.amountOwed.toFixed(2)}
+                    </td>
+                    <td className="py-4 px-3 text-xs text-on-surface-variant">
+                      {stu.lastReminderDate}
+                    </td>
+                    <td className="py-4 px-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <a
+                          href={telUrl}
+                          className="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1 transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-sm text-primary">call</span>
+                          <span>{t.call}</span>
+                        </a>
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-bold text-emerald-400 flex items-center gap-1 transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-sm">chat</span>
+                          <span>{t.whatsapp}</span>
+                        </a>
                         <button
                           type="button"
-                          onClick={() => setActiveModal({ type: 'student-profile', studentId: stu.id })}
-                          className="font-bold text-on-surface hover:text-primary cursor-pointer"
+                          onClick={() => void sendReminder(stu.id)}
+                          className="px-3 py-1.5 rounded-full bg-primary/15 hover:bg-primary/25 text-xs font-bold text-primary flex items-center gap-1 cursor-pointer"
                         >
-                          {stu.name}
+                          <span className="material-symbols-outlined text-sm">notifications</span>
+                          <span>{t.remind}</span>
                         </button>
-                        <p className="text-xs text-on-surface-variant">
-                          {stu.grade} · Section {stu.section}
-                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveModal({ type: 'record-payment', preselectedStudentId: stu.id })
+                          }
+                          className="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-bold text-emerald-400 cursor-pointer"
+                        >
+                          {t.payBtn}
+                        </button>
                       </div>
-                    </div>
-                  </td>
-                  <td className="py-4 px-3">
-                    <p className="font-semibold text-on-surface">{stu.guardianName}</p>
-                    <p className="font-mono text-xs text-on-surface-variant">{stu.guardianPhone}</p>
-                  </td>
-                  <td className="py-4 px-3">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tabular-nums ${
-                        stu.daysLate >= 20
-                          ? 'bg-error/15 text-error'
-                          : 'bg-amber-500/15 text-amber-400'
-                      }`}
-                    >
-                      {stu.daysLate} days
-                    </span>
-                  </td>
-                  <td className="py-4 px-3 font-display font-extrabold text-error tabular-nums">
-                    ${stu.amountOwed.toFixed(2)}
-                  </td>
-                  <td className="py-4 px-3 text-xs text-on-surface-variant">
-                    {stu.lastReminderDate}
-                  </td>
-                  <td className="py-4 px-3">
-                    <div className="flex items-center justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          showToast(
-                            'Calling Guardian',
-                            `${stu.guardianName} · ${stu.guardianPhone}`,
-                            'info'
-                          )
-                        }
-                        className="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1 cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-sm text-primary">call</span>
-                        <span>Call</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void sendReminder(stu.id)}
-                        className="px-3 py-1.5 rounded-full bg-primary/15 hover:bg-primary/25 text-xs font-bold text-primary flex items-center gap-1 cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-sm">notifications</span>
-                        <span>Remind</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveModal({ type: 'record-payment', preselectedStudentId: stu.id })
-                        }
-                        className="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-bold text-emerald-400 cursor-pointer"
-                      >
-                        Pay
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                  </tr>
+                );
+              })}
               {overdueList.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-10 text-center text-sm text-on-surface-variant">
-                    All student accounts are settled.
+                    {t.allAccountsSettled}
                   </td>
                 </tr>
               )}

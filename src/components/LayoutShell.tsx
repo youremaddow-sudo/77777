@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { DESIGN_ASSETS } from '../data/seedData';
-import { LANGUAGE_LABELS } from '../i18n';
+import { LANGUAGE_LABELS, translateGradeLabel, translateSectionLabel } from '../i18n';
 import { useMadrasa } from '../context/MadrasaContext';
 import { AdminRoute, LanguageCode, TeacherRoute } from '../types';
 import { ResilientImage } from './ResilientImage';
@@ -88,18 +89,18 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-5 space-y-7 overflow-y-auto custom-scrollbar">
+        <div className="p-5 space-y-6 overflow-y-auto custom-scrollbar">
           {/* Brand Logo */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#d4a537] to-[#f2c050] p-1 shadow-md shadow-[#d4a537]/20 flex items-center justify-center shrink-0">
-                <ResilientImage
-                  src={DESIGN_ASSETS.adminCrest}
-                  alt="Madrasa Crest"
-                  className="w-full h-full object-contain rounded-lg"
-                  fallbackIcon="school"
-                />
-              </div>
+              <ResilientImage
+                src={DESIGN_ASSETS.adminCrest}
+                alt={t.brandName}
+                className="w-10 h-10 object-cover rounded-2xl"
+                fallbackIcon="school"
+                enable3D
+                liteMode={preferences.liteMode}
+              />
               <div className="min-w-0">
                 <h1 className="font-display font-extrabold text-lg text-on-surface leading-none">
                   {t.brandName}
@@ -112,10 +113,29 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface"
+              className="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface cursor-pointer"
+              aria-label={t.close}
             >
               <span className="material-symbols-outlined">close</span>
             </button>
+          </div>
+
+          {/* Mobile Quick Language Bar */}
+          <div className="sm:hidden flex items-center p-1 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/30">
+            {(['en', 'so', 'am'] as LanguageCode[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLanguage(code)}
+                className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                  preferences.language === code
+                    ? 'bg-primary text-on-primary'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                {LANGUAGE_LABELS[code]}
+              </button>
+            ))}
           </div>
 
           {/* Navigation Links */}
@@ -127,23 +147,30 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                  className={`relative w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? 'active-nav-pill text-primary'
+                      ? 'text-primary'
                       : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="active-nav-pill absolute inset-0 rounded-xl -z-0"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-3">
                     <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
                     <span>{item.label}</span>
                   </span>
                   {!isTeacher && item.id === 'overdue' && overdueStudents.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-error/15 text-error text-[11px] font-bold tabular-nums">
+                    <span className="relative z-10 px-2 py-0.5 rounded-full bg-error/15 text-error text-[11px] font-bold tabular-nums">
                       {overdueStudents.filter((s) => s.feeStatus === 'Overdue').length}
                     </span>
                   )}
                   {isTeacher && item.id === 'take-attendance' && pendingClasses.length > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-primary/15 text-primary text-[11px] font-bold tabular-nums">
+                    <span className="relative z-10 px-2 py-0.5 rounded-full bg-primary/15 text-primary text-[11px] font-bold tabular-nums">
                       {pendingClasses.length}
                     </span>
                   )}
@@ -165,7 +192,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-on-surface truncate">{preferences.displayName}</p>
               <p className="text-[11px] text-on-surface-variant truncate">
-                {isTeacher ? 'Senior Teacher • Grades 1–7' : 'Principal & Bursar'}
+                {isTeacher ? t.teacherRoleTitle : t.principalRoleTitle}
               </p>
             </div>
           </div>
@@ -175,10 +202,10 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
               type="button"
               onClick={() => switchRole(isTeacher ? 'admin' : 'teacher')}
               className="flex-1 py-1.5 px-2.5 rounded-lg bg-surface-container-high/70 hover:bg-surface-container-highest text-[11px] font-bold text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-1 cursor-pointer"
-              title={isTeacher ? 'Switch to Admin Portal' : 'Switch to Teacher Portal'}
+              title={isTeacher ? t.adminViewBtn : t.teacherViewBtn}
             >
               <span className="material-symbols-outlined text-sm">swap_horiz</span>
-              <span>{isTeacher ? 'Admin View' : 'Teacher View'}</span>
+              <span>{isTeacher ? t.adminViewBtn : t.teacherViewBtn}</span>
             </button>
             <button
               type="button"
@@ -211,7 +238,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
               </h2>
               <p className="text-[11px] text-on-surface-variant hidden sm:block">
                 {workspace.name} • {workspace.termName}
-                {authMode === 'firebase' ? ' · Cloud Synced' : ''}
+                {authMode === 'firebase' ? ` · ${t.cloudSyncedTag}` : ''}
               </p>
             </div>
           </div>
@@ -226,7 +253,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder="Search students, receipts..."
+                placeholder={t.searchPlaceholder}
                 className="w-full pl-9 pr-7 py-1.5 rounded-full bg-surface-container-high/60 border border-outline-variant/30 text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary"
               />
               {globalSearch && (
@@ -264,7 +291,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
               type="button"
               onClick={() => setTheme(preferences.theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-full bg-surface-container-high/60 hover:bg-surface-container-highest border border-outline-variant/30 text-on-surface transition-colors cursor-pointer"
-              title="Toggle theme"
+              title={t.themeMode}
             >
               <span className="material-symbols-outlined text-lg">
                 {preferences.theme === 'dark' ? 'light_mode' : 'dark_mode'}
@@ -277,7 +304,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
                 type="button"
                 onClick={() => setNotifOpen((prev) => !prev)}
                 className="relative p-2 rounded-full bg-surface-container-high/60 hover:bg-surface-container-highest border border-outline-variant/30 text-on-surface transition-colors cursor-pointer"
-                title="Alerts"
+                title={t.alertsTitle}
               >
                 <span className="material-symbols-outlined text-lg">notifications</span>
                 {(overdueStudents.length > 0 || pendingClasses.length > 0) && (
@@ -285,72 +312,80 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
                 )}
               </button>
 
-              {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 glass-card rounded-2xl p-4 z-50 space-y-3 border border-outline-variant/40">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-display font-bold text-sm text-on-surface">
-                      Institutional Alerts
-                    </h4>
-                    <button
-                      type="button"
-                      onClick={() => setNotifOpen(false)}
-                      className="text-on-surface-variant hover:text-on-surface cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-base">close</span>
-                    </button>
-                  </div>
-                  <div className="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
-                    {isTeacher ? (
-                      pendingClasses.length > 0 ? (
-                        pendingClasses.map((cls) => (
+              <AnimatePresence>
+                {notifOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-80 glass-card rounded-2xl p-4 z-50 space-y-3 border border-outline-variant/40"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-display font-bold text-sm text-on-surface">
+                        {t.alertsTitle}
+                      </h4>
+                      <button
+                        type="button"
+                        onClick={() => setNotifOpen(false)}
+                        className="text-on-surface-variant hover:text-on-surface cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-base">close</span>
+                      </button>
+                    </div>
+                    <div className="space-y-2 max-h-64 overflow-y-auto custom-scrollbar">
+                      {isTeacher ? (
+                        pendingClasses.length > 0 ? (
+                          pendingClasses.map((cls) => (
+                            <button
+                              key={cls.id}
+                              type="button"
+                              onClick={() => {
+                                setTeacherRoute('take-attendance');
+                                setNotifOpen(false);
+                              }}
+                              className="w-full text-left p-2.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest transition-colors cursor-pointer"
+                            >
+                              <p className="text-xs font-bold text-primary">
+                                {translateGradeLabel(cls.grade, t)} • {translateSectionLabel(cls.section, t)}
+                              </p>
+                              <p className="text-[11px] text-on-surface-variant mt-0.5">
+                                {t.rollCallLabel}: {cls.attendanceTaken ? t.completedStatus : t.pendingStatus}
+                              </p>
+                            </button>
+                          ))
+                        ) : (
+                          <p className="text-xs text-on-surface-variant py-3 text-center">
+                            {t.allRollCallsComplete}
+                          </p>
+                        )
+                      ) : (
+                        overdueStudents.slice(0, 4).map((stu) => (
                           <button
-                            key={cls.id}
+                            key={stu.id}
                             type="button"
                             onClick={() => {
-                              setTeacherRoute('take-attendance');
+                              setAdminRoute('overdue');
                               setNotifOpen(false);
                             }}
-                            className="w-full text-left p-2.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest transition-colors cursor-pointer"
+                            className="w-full text-left p-2.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest transition-colors flex items-center justify-between cursor-pointer"
                           >
-                            <p className="text-xs font-bold text-primary">
-                              {cls.grade} • {cls.section}
-                            </p>
-                            <p className="text-[11px] text-on-surface-variant mt-0.5">
-                              Roll call {cls.deadline}
-                            </p>
+                            <div>
+                              <p className="text-xs font-bold text-on-surface">{stu.name}</p>
+                              <p className="text-[11px] text-on-surface-variant">
+                                {translateGradeLabel(stu.grade, t)} • {stu.daysLate} {t.daysLateSuffix}
+                              </p>
+                            </div>
+                            <span className="text-xs font-bold text-error tabular-nums">
+                              ${stu.amountOwed}
+                            </span>
                           </button>
                         ))
-                      ) : (
-                        <p className="text-xs text-on-surface-variant py-3 text-center">
-                          All assigned roll calls are complete.
-                        </p>
-                      )
-                    ) : (
-                      overdueStudents.slice(0, 4).map((stu) => (
-                        <button
-                          key={stu.id}
-                          type="button"
-                          onClick={() => {
-                            setAdminRoute('overdue');
-                            setNotifOpen(false);
-                          }}
-                          className="w-full text-left p-2.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-highest transition-colors flex items-center justify-between cursor-pointer"
-                        >
-                          <div>
-                            <p className="text-xs font-bold text-on-surface">{stu.name}</p>
-                            <p className="text-[11px] text-on-surface-variant">
-                              {stu.grade} • {stu.daysLate} days late
-                            </p>
-                          </div>
-                          <span className="text-xs font-bold text-error tabular-nums">
-                            ${stu.amountOwed}
-                          </span>
-                        </button>
-                      ))
-                    )}
-                  </div>
-                </div>
-              )}
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </header>
@@ -361,12 +396,16 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
         </main>
       </div>
 
-      {/* Toast Stack */}
-      {toasts.length > 0 && (
-        <div className="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      {/* Animated Toast Stack */}
+      <div className="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+        <AnimatePresence>
           {toasts.map((toast) => (
-            <div
+            <motion.div
               key={toast.id}
+              initial={{ opacity: 0, y: 18, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 40, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
               className="pointer-events-auto glass-card rounded-2xl p-3.5 flex items-start gap-3 border border-primary/30 shadow-xl"
             >
               <span
@@ -399,10 +438,10 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({ children }) => {
               >
                 <span className="material-symbols-outlined text-base">close</span>
               </button>
-            </div>
+            </motion.div>
           ))}
-        </div>
-      )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

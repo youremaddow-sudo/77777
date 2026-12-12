@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { DESIGN_ASSETS } from '../data/seedData';
 import { LANGUAGE_LABELS, TRANSLATIONS } from '../i18n';
 import { useMadrasa } from '../context/MadrasaContext';
@@ -55,29 +56,34 @@ export const LoginScreen: React.FC = () => {
       />
 
       {/* Left Architectural Hero Panel */}
-      <div className="relative lg:w-7/12 min-h-[300px] lg:min-h-screen flex flex-col justify-between p-8 md:p-12 lg:p-16 overflow-hidden">
+      <div className="relative lg:w-7/12 min-h-[320px] lg:min-h-screen flex flex-col justify-between p-8 md:p-12 lg:p-16 overflow-hidden">
         <div className="absolute inset-0">
           <ResilientImage
             src={DESIGN_ASSETS.loginBuilding}
-            alt="Madrasa Academy Campus"
+            alt={t.brandName}
             className="w-full h-full object-cover"
             fallbackIcon="account_balance"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#021231] via-[#021231]/75 to-[#021231]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#021231] via-[#021231]/75 to-[#021231]/35" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#021231]/80 via-transparent to-[#021231]/90" />
         </div>
 
         {/* Top Brand Header */}
-        <div className="relative z-10 flex items-center justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="relative z-10 flex items-center justify-between"
+        >
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#d4a537] to-[#f2c050] flex items-center justify-center shadow-lg shadow-[#d4a537]/25 overflow-hidden p-1.5">
-              <ResilientImage
-                src={DESIGN_ASSETS.adminCrest}
-                alt="Madrasa Crest"
-                className="w-full h-full object-contain rounded-xl"
-                fallbackIcon="school"
-              />
-            </div>
+            <ResilientImage
+              src={DESIGN_ASSETS.adminCrest}
+              alt={t.brandName}
+              className="w-12 h-12 object-cover rounded-2xl"
+              fallbackIcon="school"
+              enable3D
+              liteMode={preferences.liteMode}
+            />
             <div>
               <span className="font-display font-extrabold text-2xl tracking-tight text-white">
                 {t.brandName}
@@ -92,17 +98,22 @@ export const LoginScreen: React.FC = () => {
             type="button"
             onClick={() => setTheme(preferences.theme === 'dark' ? 'light' : 'dark')}
             className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 backdrop-blur-md transition-colors cursor-pointer"
-            title="Toggle Light / Dark theme"
+            title={t.themeMode}
           >
             <span className="material-symbols-outlined text-base">
               {preferences.theme === 'dark' ? 'light_mode' : 'dark_mode'}
             </span>
             <span className="hidden sm:inline">{preferences.theme === 'dark' ? t.light : t.dark}</span>
           </button>
-        </div>
+        </motion.div>
 
         {/* Hero Copy */}
-        <div className="relative z-10 max-w-xl my-10 lg:my-0 space-y-5">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="relative z-10 max-w-xl my-10 lg:my-0 space-y-5"
+        >
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2c050]/15 border border-[#f2c050]/35 text-[#f2c050] text-xs font-bold tracking-wider uppercase">
             <span className="material-symbols-outlined text-sm">verified</span>
             {t.loginPortalBadge}
@@ -113,28 +124,50 @@ export const LoginScreen: React.FC = () => {
           <p className="text-base sm:text-lg text-[#d9e2ff]/85 leading-relaxed">
             {t.loginDescription}
           </p>
-        </div>
+        </motion.div>
 
         {/* Bottom Institutional Summary Strip */}
-        <div className="relative z-10 hidden sm:grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-white/15">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.2 }}
+          className="relative z-10 hidden sm:grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-white/15"
+        >
           <div>
-            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">Enrollment</p>
-            <p className="font-display text-xl font-bold text-white tabular-nums mt-0.5">407 Students</p>
+            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">
+              {t.loginEnrollmentLabel}
+            </p>
+            <p className="font-display text-xl font-bold text-white tabular-nums mt-0.5">
+              {t.loginEnrollmentVal}
+            </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">Academic Scope</p>
-            <p className="font-display text-xl font-bold text-white tabular-nums mt-0.5">Grades 1 – 8</p>
+            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">
+              {t.loginScopeLabel}
+            </p>
+            <p className="font-display text-xl font-bold text-white tabular-nums mt-0.5">
+              {t.loginScopeVal}
+            </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">Transport Fleet</p>
-            <p className="font-display text-xl font-bold text-[#f2c050] tabular-nums mt-0.5">4 Bus Routes</p>
+            <p className="text-xs uppercase tracking-wider text-[#b4c6f7] font-semibold">
+              {t.loginFleetLabel}
+            </p>
+            <p className="font-display text-xl font-bold text-[#f2c050] tabular-nums mt-0.5">
+              {t.loginFleetVal}
+            </p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Right Sign-In Panel */}
       <div className="relative z-10 lg:w-5/12 flex items-center justify-center p-6 sm:p-10 lg:p-14">
-        <div className="glass-card rounded-3xl w-full max-w-md p-7 sm:p-9 space-y-7">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97, y: 14 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="glass-card rounded-3xl w-full max-w-md p-7 sm:p-9 space-y-7"
+        >
           {/* Language Switcher */}
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center p-1 rounded-full bg-surface-container-lowest/70 border border-outline-variant/40 w-full justify-between">
@@ -217,13 +250,7 @@ export const LoginScreen: React.FC = () => {
                 </label>
                 <button
                   type="button"
-                  onClick={() =>
-                    showToast(
-                      'Password Reset',
-                      'Contact the Madrasa Academy IT office or use Google Sign-In below.',
-                      'info'
-                    )
-                  }
+                  onClick={() => showToast(t.passwordResetTitle, t.passwordResetDesc, 'info')}
                   className="text-xs font-semibold text-primary hover:underline cursor-pointer"
                 >
                   {t.forgotPassword}
@@ -262,19 +289,21 @@ export const LoginScreen: React.FC = () => {
               <span>{t.rememberMe}</span>
             </label>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
               type="submit"
               className="gold-glow-btn w-full py-3.5 rounded-full text-sm font-extrabold tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span>{t.signIn}</span>
               <span className="material-symbols-outlined text-lg">arrow_forward</span>
-            </button>
+            </motion.button>
           </form>
 
           <div className="relative flex items-center py-1">
             <div className="flex-grow border-t border-outline-variant/40" />
             <span className="px-3 text-[11px] font-bold uppercase tracking-widest text-on-surface-variant">
-              or
+              {t.orDivider}
             </span>
             <div className="flex-grow border-t border-outline-variant/40" />
           </div>
@@ -291,14 +320,14 @@ export const LoginScreen: React.FC = () => {
                 d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12z"
               />
             </svg>
-            <span>{submittingGoogle ? 'Connecting...' : t.signInGoogle}</span>
+            <span>{submittingGoogle ? t.connecting : t.signInGoogle}</span>
           </button>
 
           <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-on-surface-variant">
             <span className="material-symbols-outlined text-sm text-primary">verified_user</span>
             <span>{t.securityNote}</span>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

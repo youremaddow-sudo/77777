@@ -1,42 +1,74 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  translateBusFeeStatus,
+  translateFeeStatus,
+  translateFeeType,
+  translateGradeLabel,
+  translatePaymentMethod,
+  translateSectionLabel,
+} from '../i18n';
 import { useMadrasa } from '../context/MadrasaContext';
-import { BusFeeStatus, FeeType, PaymentMethod, StudentRecord } from '../types';
+import { BusFeeStatus, FeeStatus, FeeType, PaymentMethod, StudentRecord } from '../types';
+import {
+  buildGuardianWhatsAppMessage,
+  buildWhatsAppHref,
+  normalizeTelHref,
+} from '../utils/contactLinks';
 import { ResilientImage } from './ResilientImage';
 
 export const ModalsHost: React.FC = () => {
   const { activeModal, setActiveModal } = useMadrasa();
 
-  if (!activeModal) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-      {activeModal.type === 'add-student' && <AddStudentModal onClose={() => setActiveModal(null)} />}
-      {activeModal.type === 'record-payment' && (
-        <RecordPaymentModal
-          preselectedStudentId={activeModal.preselectedStudentId}
-          defaultFeeType={activeModal.defaultFeeType}
-          onClose={() => setActiveModal(null)}
-        />
+    <AnimatePresence>
+      {activeModal && (
+        <motion.div
+          key="modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+        >
+          <motion.div
+            key={activeModal.type}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+            className="w-full flex items-center justify-center"
+          >
+            {activeModal.type === 'add-student' && <AddStudentModal onClose={() => setActiveModal(null)} />}
+            {activeModal.type === 'record-payment' && (
+              <RecordPaymentModal
+                preselectedStudentId={activeModal.preselectedStudentId}
+                defaultFeeType={activeModal.defaultFeeType}
+                onClose={() => setActiveModal(null)}
+              />
+            )}
+            {activeModal.type === 'student-profile' && (
+              <StudentProfileModal studentId={activeModal.studentId} onClose={() => setActiveModal(null)} />
+            )}
+            {activeModal.type === 'receipt' && (
+              <ReceiptModal paymentId={activeModal.paymentId} onClose={() => setActiveModal(null)} />
+            )}
+            {activeModal.type === 'manage-bus' && (
+              <ManageBusModal
+                initialStudentId={activeModal.studentId}
+                initialRouteId={activeModal.routeId}
+                onClose={() => setActiveModal(null)}
+              />
+            )}
+          </motion.div>
+        </motion.div>
       )}
-      {activeModal.type === 'student-profile' && (
-        <StudentProfileModal studentId={activeModal.studentId} onClose={() => setActiveModal(null)} />
-      )}
-      {activeModal.type === 'receipt' && (
-        <ReceiptModal paymentId={activeModal.paymentId} onClose={() => setActiveModal(null)} />
-      )}
-      {activeModal.type === 'manage-bus' && (
-        <ManageBusModal
-          initialStudentId={activeModal.studentId}
-          initialRouteId={activeModal.routeId}
-          onClose={() => setActiveModal(null)}
-        />
-      )}
-    </div>
+    </AnimatePresence>
   );
 };
 
 const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
-  const { addStudent, busRoutes } = useMadrasa();
+  const { t, addStudent, busRoutes } = useMadrasa();
   const [name, setName] = useState('');
   const [grade, setGrade] = useState('Grade 4');
   const [section, setSection] = useState('A');
@@ -45,7 +77,18 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [busRouteId, setBusRouteId] = useState('');
   const [busStop, setBusStop] = useState('');
   const [initialOwed, setInitialOwed] = useState('0');
+  const [feeStatus, setFeeStatus] = useState<FeeStatus>('Paid');
   const [saving, setSaving] = useState(false);
+
+  const handleOwedChange = (val: string) => {
+    setInitialOwed(val);
+    const num = Number(val) || 0;
+    if (num <= 0) {
+      setFeeStatus('Paid');
+    } else if (feeStatus === 'Paid') {
+      setFeeStatus('Partial');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,6 +104,7 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         busRouteId,
         busStop,
         initialOwed: Number(initialOwed) || 0,
+        feeStatus,
       });
       onClose();
     } finally {
@@ -72,15 +116,14 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     <div className="glass-card rounded-3xl w-full max-w-lg p-6 sm:p-8 space-y-6 border border-outline-variant/40 max-h-[90vh] overflow-y-auto custom-scrollbar">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-display text-xl font-bold text-on-surface">Enroll New Student</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5">
-            Create an institutional student profile and guardian contact record
-          </p>
+          <h3 className="font-display text-xl font-bold text-on-surface">{t.enrollNewStudentTitle}</h3>
+          <p className="text-xs text-on-surface-variant mt-0.5">{t.enrollNewStudentSub}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           className="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer"
+          aria-label={t.close}
         >
           <span className="material-symbols-outlined">close</span>
         </button>
@@ -89,14 +132,14 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Student Full Name
+            {t.studentFullNameLabel}
           </label>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Halima Abdirashid"
+            placeholder="Halima Abdirashid"
             className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
           />
         </div>
@@ -104,7 +147,7 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Grade
+              {t.gradeWord}
             </label>
             <select
               value={grade}
@@ -113,23 +156,25 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             >
               {Array.from({ length: 8 }, (_, idx) => `Grade ${idx + 1}`).map((g) => (
                 <option key={g} value={g}>
-                  {g}
+                  {translateGradeLabel(g, t)}
                 </option>
               ))}
             </select>
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Section
+              {t.sectionLabel}
             </label>
             <select
               value={section}
               onChange={(e) => setSection(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
             >
-              <option value="A">Section A</option>
-              <option value="B">Section B</option>
-              <option value="C">Section C</option>
+              {['A', 'B', 'C'].map((sec) => (
+                <option key={sec} value={sec}>
+                  {translateSectionLabel(sec, t)}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -137,23 +182,23 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Guardian Name
+              {t.guardianNameLabel}
             </label>
             <input
               type="text"
               required
               value={guardianName}
               onChange={(e) => setGuardianName(e.target.value)}
-              placeholder="e.g. Abdirashid Farah"
+              placeholder="Abdirashid Farah"
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Guardian Phone
+              {t.guardianPhoneLabel}
             </label>
             <input
-              type="text"
+              type="tel"
               required
               value={guardianPhone}
               onChange={(e) => setGuardianPhone(e.target.value)}
@@ -163,17 +208,17 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              School Bus Route
+              {t.schoolBusRouteLabel}
             </label>
             <select
               value={busRouteId}
               onChange={(e) => setBusRouteId(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
             >
-              <option value="">No Bus Required</option>
+              <option value="">{t.noBusRequired}</option>
               {busRoutes.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.name}
@@ -183,29 +228,45 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Initial Balance Owed ($)
+              {t.initialBalanceOwedLabel}
             </label>
             <input
               type="number"
               min="0"
               step="1"
               value={initialOwed}
-              onChange={(e) => setInitialOwed(e.target.value)}
+              onChange={(e) => handleOwedChange(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface tabular-nums focus:outline-none focus:border-primary"
             />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
+              {t.colFeeStatus}
+            </label>
+            <select
+              value={feeStatus}
+              onChange={(e) => setFeeStatus(e.target.value as FeeStatus)}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
+            >
+              {(['Paid', 'Partial', 'Overdue'] as FeeStatus[]).map((st) => (
+                <option key={st} value={st}>
+                  {translateFeeStatus(st, t)}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
         {busRouteId && (
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Pickup / Drop-off Stop
+              {t.pickupStopLabel}
             </label>
             <input
               type="text"
               value={busStop}
               onChange={(e) => setBusStop(e.target.value)}
-              placeholder="e.g. Shiro Meda Gate 2"
+              placeholder="Shiro Meda Gate 2"
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
@@ -217,14 +278,14 @@ const AddStudentModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             onClick={onClose}
             className="px-4 py-2.5 rounded-full text-xs font-bold text-on-surface-variant hover:bg-surface-container-high cursor-pointer"
           >
-            Cancel
+            {t.cancel}
           </button>
           <button
             type="submit"
             disabled={saving}
             className="gold-glow-btn px-6 py-2.5 rounded-full text-xs font-extrabold cursor-pointer disabled:opacity-60"
           >
-            {saving ? 'Enrolling...' : 'Enroll Student'}
+            {saving ? t.enrollingBtn : t.enrollStudentBtn}
           </button>
         </div>
       </form>
@@ -237,7 +298,7 @@ const RecordPaymentModal: React.FC<{
   defaultFeeType?: FeeType;
   onClose: () => void;
 }> = ({ preselectedStudentId, defaultFeeType, onClose }) => {
-  const { students, recordPayment, setActiveModal } = useMadrasa();
+  const { t, students, recordPayment, setActiveModal } = useMadrasa();
   const initialStudent =
     students.find((s) => s.id === preselectedStudentId) ||
     students.find((s) => s.amountOwed > 0) ||
@@ -266,7 +327,7 @@ const RecordPaymentModal: React.FC<{
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const numericAmount = Number(amount);
-    if (!studentId || !numericAmount || numericAmount <= 0) return;
+    if (!studentId || !Number.isFinite(numericAmount) || numericAmount <= 0) return;
     setSaving(true);
     try {
       const created = await recordPayment({
@@ -286,18 +347,17 @@ const RecordPaymentModal: React.FC<{
   };
 
   return (
-    <div className="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 space-y-6 border border-outline-variant/40">
+    <div className="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 space-y-6 border border-outline-variant/40 max-h-[90vh] overflow-y-auto custom-scrollbar">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-display text-xl font-bold text-on-surface">Record Fee Payment</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5">
-            Generates a numbered receipt and updates student balance
-          </p>
+          <h3 className="font-display text-xl font-bold text-on-surface">{t.recordFeePaymentTitle}</h3>
+          <p className="text-xs text-on-surface-variant mt-0.5">{t.recordFeePaymentSub}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           className="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer"
+          aria-label={t.close}
         >
           <span className="material-symbols-outlined">close</span>
         </button>
@@ -306,7 +366,7 @@ const RecordPaymentModal: React.FC<{
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Student
+            {t.studentLabel}
           </label>
           <select
             value={studentId}
@@ -315,44 +375,69 @@ const RecordPaymentModal: React.FC<{
           >
             {students.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name} ({s.grade}
-                {s.section}) {s.amountOwed > 0 ? `— Owes $${s.amountOwed}` : ''}
+                {s.name} ({translateGradeLabel(s.grade, t)} {s.section}){' '}
+                {s.amountOwed > 0 ? `— ${t.owesPrefix} $${s.amountOwed}` : ''}
               </option>
             ))}
           </select>
         </div>
 
         {selectedStudent && (
-          <div className="p-3 rounded-xl bg-surface-container-high/50 border border-outline-variant/30 flex items-center justify-between text-xs">
-            <span className="text-on-surface-variant">Current Outstanding Balance</span>
-            <span
-              className={`font-bold tabular-nums ${
-                selectedStudent.amountOwed > 0 ? 'text-error' : 'text-emerald-400'
-              }`}
-            >
-              ${selectedStudent.amountOwed.toFixed(2)}
-            </span>
+          <div className="p-3 rounded-xl bg-surface-container-high/50 border border-outline-variant/30 space-y-2 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-on-surface-variant">{t.currentOutstandingBalance}</span>
+              <span
+                className={`font-bold tabular-nums ${
+                  selectedStudent.amountOwed > 0 ? 'text-error' : 'text-emerald-400'
+                }`}
+              >
+                ${selectedStudent.amountOwed.toFixed(2)}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {selectedStudent.amountOwed > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setAmount(String(selectedStudent.amountOwed))}
+                  className="px-2.5 py-1 rounded-full bg-primary/15 hover:bg-primary/25 text-[11px] font-bold text-primary tabular-nums cursor-pointer"
+                >
+                  ${selectedStudent.amountOwed}
+                </button>
+              )}
+              {[45, 75, 100, 150].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setAmount(String(preset))}
+                  className="px-2.5 py-1 rounded-full bg-surface-container-highest hover:bg-primary/15 text-[11px] font-bold text-on-surface tabular-nums cursor-pointer"
+                >
+                  ${preset}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Fee Type
+              {t.feeTypeLabel}
             </label>
             <select
               value={feeType}
               onChange={(e) => setFeeType(e.target.value as FeeType)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface focus:outline-none focus:border-primary"
             >
-              <option value="Tuition">Tuition</option>
-              <option value="School Bus">School Bus</option>
-              <option value="Uniform & Books">Uniform & Books</option>
+              {(['Tuition', 'School Bus', 'Uniform & Books'] as FeeType[]).map((ft) => (
+                <option key={ft} value={ft}>
+                  {translateFeeType(ft, t)}
+                </option>
+              ))}
             </select>
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-              Amount ($)
+              {t.amountLabel}
             </label>
             <input
               type="number"
@@ -368,7 +453,7 @@ const RecordPaymentModal: React.FC<{
 
         <div className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Payment Method
+            {t.paymentMethodLabel}
           </label>
           <div className="grid grid-cols-2 gap-2">
             {(['Bank Transfer', 'Card', 'Cash', 'Mobile Money'] as PaymentMethod[]).map((m) => (
@@ -382,7 +467,7 @@ const RecordPaymentModal: React.FC<{
                     : 'bg-surface-container-lowest/50 border-outline-variant/30 text-on-surface-variant hover:text-on-surface'
                 }`}
               >
-                {m}
+                {translatePaymentMethod(m, t)}
               </button>
             ))}
           </div>
@@ -394,14 +479,14 @@ const RecordPaymentModal: React.FC<{
             onClick={onClose}
             className="px-4 py-2.5 rounded-full text-xs font-bold text-on-surface-variant hover:bg-surface-container-high cursor-pointer"
           >
-            Cancel
+            {t.cancel}
           </button>
           <button
             type="submit"
             disabled={saving}
             className="gold-glow-btn px-6 py-2.5 rounded-full text-xs font-extrabold cursor-pointer disabled:opacity-60"
           >
-            {saving ? 'Recording...' : 'Record & Issue Receipt'}
+            {saving ? t.recordingBtn : t.recordAndIssueReceipt}
           </button>
         </div>
       </form>
@@ -413,9 +498,23 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
   studentId,
   onClose,
 }) => {
-  const { students, busRoutes, updateStudent, sendReminder, setActiveModal, showToast } = useMadrasa();
+  const {
+    t,
+    preferences,
+    workspace,
+    students,
+    busRoutes,
+    updateStudent,
+    deleteStudent,
+    sendReminder,
+    setActiveModal,
+    showToast,
+  } = useMadrasa();
   const student = students.find((s) => s.id === studentId);
   const [editing, setEditing] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState<StudentRecord | null>(student || null);
 
   useEffect(() => {
@@ -427,10 +526,46 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
   const route = busRoutes.find((r) => r.id === student.busRouteId);
 
   const handleSave = async () => {
-    await updateStudent(draft);
-    setEditing(false);
-    showToast('Profile Updated', `Saved changes for ${draft.name}`, 'success');
+    setSaving(true);
+    try {
+      const normalizedOwed = Math.max(0, Number(draft.amountOwed) || 0);
+      const nextStatus: FeeStatus =
+        normalizedOwed === 0 ? 'Paid' : draft.feeStatus === 'Paid' ? 'Partial' : draft.feeStatus;
+      const updatedRecord: StudentRecord = {
+        ...draft,
+        amountOwed: normalizedOwed,
+        feeStatus: nextStatus,
+        daysLate: normalizedOwed === 0 ? 0 : draft.daysLate,
+      };
+      await updateStudent(updatedRecord);
+      setEditing(false);
+      showToast(t.toastProfileUpdatedTitle, updatedRecord.name, 'success');
+    } finally {
+      setSaving(false);
+    }
   };
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    try {
+      await deleteStudent(student.id);
+      onClose();
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const whatsappUrl = buildWhatsAppHref(
+    student.guardianPhone,
+    buildGuardianWhatsAppMessage({
+      language: preferences.language,
+      guardianName: student.guardianName,
+      studentName: student.name,
+      amountOwed: student.amountOwed,
+      schoolName: workspace.name,
+    })
+  );
+  const telUrl = normalizeTelHref(student.guardianPhone);
 
   return (
     <div className="glass-card rounded-3xl w-full max-w-xl p-6 sm:p-8 space-y-6 border border-outline-variant/40 max-h-[90vh] overflow-y-auto custom-scrollbar">
@@ -446,7 +581,7 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
             <span className="font-mono text-xs text-primary font-bold">{student.studentCode}</span>
             <h3 className="font-display text-xl font-bold text-on-surface">{student.name}</h3>
             <p className="text-xs text-on-surface-variant">
-              {student.grade} • Section {student.section}
+              {translateGradeLabel(student.grade, t)} • {translateSectionLabel(student.section, t)}
             </p>
           </div>
         </div>
@@ -454,6 +589,7 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
           type="button"
           onClick={onClose}
           className="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer"
+          aria-label={t.close}
         >
           <span className="material-symbols-outlined">close</span>
         </button>
@@ -461,9 +597,11 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
 
       {editing ? (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <label className="text-[11px] font-bold uppercase text-on-surface-variant">Name</label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="sm:col-span-1 space-y-1">
+              <label className="text-[11px] font-bold uppercase text-on-surface-variant">
+                {t.fullNameLabel}
+              </label>
               <input
                 type="text"
                 value={draft.name}
@@ -472,7 +610,9 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-bold uppercase text-on-surface-variant">Grade</label>
+              <label className="text-[11px] font-bold uppercase text-on-surface-variant">
+                {t.gradeWord}
+              </label>
               <select
                 value={draft.grade}
                 onChange={(e) => setDraft({ ...draft, grade: e.target.value })}
@@ -480,16 +620,67 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
               >
                 {Array.from({ length: 8 }, (_, idx) => `Grade ${idx + 1}`).map((g) => (
                   <option key={g} value={g}>
-                    {g}
+                    {translateGradeLabel(g, t)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold uppercase text-on-surface-variant">
+                {t.sectionLabel}
+              </label>
+              <select
+                value={draft.section}
+                onChange={(e) => setDraft({ ...draft, section: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface"
+              >
+                {['A', 'B', 'C'].map((sec) => (
+                  <option key={sec} value={sec}>
+                    {translateSectionLabel(sec, t)}
                   </option>
                 ))}
               </select>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-[11px] font-bold uppercase text-on-surface-variant">
-                Guardian Name
+                {t.colAmountOwed} ($)
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={draft.amountOwed}
+                onChange={(e) =>
+                  setDraft({ ...draft, amountOwed: Math.max(0, Number(e.target.value) || 0) })
+                }
+                className="w-full px-3 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface tabular-nums"
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold uppercase text-on-surface-variant">
+                {t.colFeeStatus}
+              </label>
+              <select
+                value={draft.feeStatus}
+                onChange={(e) => setDraft({ ...draft, feeStatus: e.target.value as FeeStatus })}
+                className="w-full px-3 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface"
+              >
+                {(['Paid', 'Partial', 'Overdue'] as FeeStatus[]).map((st) => (
+                  <option key={st} value={st}>
+                    {translateFeeStatus(st, t)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold uppercase text-on-surface-variant">
+                {t.guardianNameLabel}
               </label>
               <input
                 type="text"
@@ -500,42 +691,46 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
             </div>
             <div className="space-y-1">
               <label className="text-[11px] font-bold uppercase text-on-surface-variant">
-                Guardian Phone
+                {t.guardianPhoneLabel}
               </label>
               <input
-                type="text"
+                type="tel"
                 value={draft.guardianPhone}
                 onChange={(e) => setDraft({ ...draft, guardianPhone: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface"
               />
             </div>
           </div>
+
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setEditing(false)}
               className="px-4 py-2 rounded-full text-xs font-bold text-on-surface-variant hover:bg-surface-container-high cursor-pointer"
             >
-              Cancel
+              {t.cancel}
             </button>
             <button
               type="button"
+              disabled={saving}
               onClick={() => void handleSave()}
-              className="gold-glow-btn px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer"
+              className="gold-glow-btn px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer disabled:opacity-60"
             >
-              Save Changes
+              {saving ? t.saving : t.saveChanges}
             </button>
           </div>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-surface-container-high/50 border border-outline-variant/25 space-y-1">
               <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                Fee Standing
+                {t.feeStandingLabel}
               </p>
               <p className="text-lg font-display font-extrabold text-on-surface tabular-nums">
-                {student.amountOwed > 0 ? `$${student.amountOwed.toFixed(2)} Owed` : 'Account Clear'}
+                {student.amountOwed > 0
+                  ? `$${student.amountOwed.toFixed(2)} ${t.owedSuffix}`
+                  : t.accountClear}
               </p>
               <span
                 className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
@@ -546,61 +741,100 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
                     : 'bg-error/15 text-error'
                 }`}
               >
-                {student.feeStatus}
+                {translateFeeStatus(student.feeStatus, t)}
               </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-surface-container-high/50 border border-outline-variant/25 space-y-1">
               <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                School Bus
+                {t.schoolBusLabel}
               </p>
               <p className="text-sm font-bold text-on-surface">
-                {route ? route.name : 'Not Enrolled'}
+                {route ? route.name : t.notEnrolledBus}
               </p>
-              <p className="text-xs text-on-surface-variant">{student.busStop}</p>
+              <p className="text-xs text-on-surface-variant">
+                {student.busRouteId ? student.busStop : t.notEnrolledBus}
+              </p>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-surface-container-lowest/50 border border-outline-variant/25 flex items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-surface-container-lowest/50 border border-outline-variant/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                Primary Guardian
+                {t.primaryGuardianLabel}
               </p>
               <p className="text-sm font-bold text-on-surface mt-0.5">{student.guardianName}</p>
               <p className="text-xs text-on-surface-variant font-mono mt-0.5">
                 {student.guardianPhone}
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  showToast('Calling Guardian', `Dialing ${student.guardianPhone}`, 'info')
-                }
-                className="px-3.5 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1.5 cursor-pointer"
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={telUrl}
+                className="px-3.5 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1.5 transition-colors"
               >
                 <span className="material-symbols-outlined text-sm text-primary">call</span>
-                Call
-              </button>
+                <span>{t.call}</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-bold text-emerald-400 flex items-center gap-1.5 transition-colors"
+              >
+                <span className="material-symbols-outlined text-sm">chat</span>
+                <span>{t.whatsapp}</span>
+              </a>
               <button
                 type="button"
                 onClick={() => void sendReminder(student.id)}
                 className="px-3.5 py-2 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1.5 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm text-primary">notifications</span>
-                Remind
+                <span>{t.remind}</span>
               </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setEditing(true)}
-              className="px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface cursor-pointer"
-            >
-              Edit Profile
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/25">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface cursor-pointer"
+              >
+                {t.editProfile}
+              </button>
+              {!confirmingDelete ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingDelete(true)}
+                  className="px-4 py-2.5 rounded-full bg-error/15 hover:bg-error/25 text-xs font-bold text-error flex items-center gap-1 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-sm">delete</span>
+                  <span>{t.deleteLabel}</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={() => void handleDelete()}
+                    className="px-3.5 py-2 rounded-full bg-error text-on-error text-xs font-extrabold cursor-pointer disabled:opacity-60"
+                  >
+                    {t.confirmDelete}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingDelete(false)}
+                    className="px-3 py-2 rounded-full bg-surface-container-high text-xs font-bold text-on-surface-variant cursor-pointer"
+                  >
+                    {t.cancel}
+                  </button>
+                </div>
+              )}
+            </div>
+
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -613,7 +847,7 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
                 }
                 className="px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface cursor-pointer"
               >
-                Manage Bus
+                {t.manageBusBtn}
               </button>
               <button
                 type="button"
@@ -625,7 +859,7 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
                 }
                 className="gold-glow-btn px-5 py-2.5 rounded-full text-xs font-extrabold cursor-pointer"
               >
-                Record Payment
+                {t.recordPayment}
               </button>
             </div>
           </div>
@@ -636,16 +870,28 @@ const StudentProfileModal: React.FC<{ studentId: string; onClose: () => void }> 
 };
 
 const ReceiptModal: React.FC<{ paymentId: string; onClose: () => void }> = ({ paymentId, onClose }) => {
-  const { payments, workspace } = useMadrasa();
+  const { t, payments, workspace, deletePayment } = useMadrasa();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const payment = payments.find((p) => p.id === paymentId);
   if (!payment) return null;
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    try {
+      await deletePayment(payment.id);
+      onClose();
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   return (
     <div className="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 space-y-6 border border-primary/35">
       <div className="flex items-center justify-between border-b border-outline-variant/30 pb-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
-            Official Fee Receipt
+            {t.officialFeeReceipt}
           </p>
           <h3 className="font-mono text-lg font-bold text-on-surface mt-0.5">
             {payment.receiptNumber}
@@ -655,6 +901,7 @@ const ReceiptModal: React.FC<{ paymentId: string; onClose: () => void }> = ({ pa
           type="button"
           onClick={onClose}
           className="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer"
+          aria-label={t.close}
         >
           <span className="material-symbols-outlined">close</span>
         </button>
@@ -662,32 +909,36 @@ const ReceiptModal: React.FC<{ paymentId: string; onClose: () => void }> = ({ pa
 
       <div className="space-y-3 text-sm">
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Institution</span>
+          <span className="text-on-surface-variant">{t.institutionLabel}</span>
           <span className="font-bold text-on-surface">{workspace.name}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Student</span>
+          <span className="text-on-surface-variant">{t.studentLabel}</span>
           <span className="font-bold text-on-surface">{payment.studentName}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Grade / Section</span>
+          <span className="text-on-surface-variant">{t.gradeSectionLabel}</span>
           <span className="font-semibold text-on-surface">{payment.grade}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Fee Category</span>
-          <span className="font-semibold text-on-surface">{payment.feeType}</span>
+          <span className="text-on-surface-variant">{t.feeCategoryLabel}</span>
+          <span className="font-semibold text-on-surface">
+            {translateFeeType(payment.feeType, t)}
+          </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Payment Method</span>
-          <span className="font-semibold text-on-surface">{payment.method}</span>
+          <span className="text-on-surface-variant">{t.paymentMethodLabel}</span>
+          <span className="font-semibold text-on-surface">
+            {translatePaymentMethod(payment.method, t)}
+          </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-on-surface-variant">Date Issued</span>
+          <span className="text-on-surface-variant">{t.dateIssuedLabel}</span>
           <span className="font-semibold text-on-surface">{payment.dateLabel}</span>
         </div>
         <div className="pt-3 border-t border-outline-variant/30 flex justify-between items-center">
           <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Total Paid
+            {t.totalPaidLabel}
           </span>
           <span className="font-display text-2xl font-extrabold text-primary tabular-nums">
             ${payment.amount.toFixed(2)}
@@ -695,22 +946,53 @@ const ReceiptModal: React.FC<{ paymentId: string; onClose: () => void }> = ({ pa
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-2">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1.5 cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-base">print</span>
-          Print Receipt
-        </button>
-        <button
-          type="button"
-          onClick={onClose}
-          className="gold-glow-btn px-5 py-2.5 rounded-full text-xs font-extrabold cursor-pointer"
-        >
-          Done
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+        {!confirmingDelete ? (
+          <button
+            type="button"
+            onClick={() => setConfirmingDelete(true)}
+            className="px-3.5 py-2 rounded-full bg-error/15 hover:bg-error/25 text-xs font-bold text-error flex items-center gap-1 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-sm">delete</span>
+            <span>{t.deleteLabel}</span>
+          </button>
+        ) : (
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={() => void handleDelete()}
+              className="px-3.5 py-2 rounded-full bg-error text-on-error text-xs font-extrabold cursor-pointer disabled:opacity-60"
+            >
+              {t.confirmDelete}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmingDelete(false)}
+              className="px-3 py-2 rounded-full bg-surface-container-high text-xs font-bold text-on-surface-variant cursor-pointer"
+            >
+              {t.cancel}
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="px-4 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-xs font-bold text-on-surface flex items-center gap-1.5 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-base">print</span>
+            <span>{t.printReceipt}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="gold-glow-btn px-5 py-2.5 rounded-full text-xs font-extrabold cursor-pointer"
+          >
+            {t.done}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -721,7 +1003,7 @@ const ManageBusModal: React.FC<{
   initialRouteId?: string;
   onClose: () => void;
 }> = ({ initialStudentId, initialRouteId, onClose }) => {
-  const { students, busRoutes, assignBusRider } = useMadrasa();
+  const { t, students, busRoutes, assignBusRider } = useMadrasa();
   const [studentId, setStudentId] = useState(initialStudentId || students[0]?.id || '');
   const currentStudent = students.find((s) => s.id === studentId);
   const [busRouteId, setBusRouteId] = useState(
@@ -738,6 +1020,22 @@ const ManageBusModal: React.FC<{
       : 'Paid'
   );
 
+  const handleStudentChange = (nextId: string) => {
+    setStudentId(nextId);
+    const nextStu = students.find((s) => s.id === nextId);
+    if (nextStu) {
+      setBusRouteId(nextStu.busRouteId || initialRouteId || 'route-a');
+      setBusStop(
+        nextStu.busStop && nextStu.busStop !== 'No Bus Assigned'
+          ? nextStu.busStop
+          : 'Shiro Meda Gate 2'
+      );
+      setBusFeeStatus(
+        nextStu.busFeeStatus && nextStu.busFeeStatus !== 'None' ? nextStu.busFeeStatus : 'Paid'
+      );
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!studentId) return;
@@ -749,15 +1047,14 @@ const ManageBusModal: React.FC<{
     <div className="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 space-y-6 border border-outline-variant/40">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-display text-xl font-bold text-on-surface">Manage Bus Assignment</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5">
-            Assign route, pickup stop, and transport fee status
-          </p>
+          <h3 className="font-display text-xl font-bold text-on-surface">{t.manageBusTitle}</h3>
+          <p className="text-xs text-on-surface-variant mt-0.5">{t.manageBusSub}</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           className="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant cursor-pointer"
+          aria-label={t.close}
         >
           <span className="material-symbols-outlined">close</span>
         </button>
@@ -766,16 +1063,16 @@ const ManageBusModal: React.FC<{
       <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         <div className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Student
+            {t.studentLabel}
           </label>
           <select
             value={studentId}
-            onChange={(e) => setStudentId(e.target.value)}
+            onChange={(e) => handleStudentChange(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface"
           >
             {students.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name} ({s.grade})
+                {s.name} ({translateGradeLabel(s.grade, t)})
               </option>
             ))}
           </select>
@@ -783,14 +1080,14 @@ const ManageBusModal: React.FC<{
 
         <div className="space-y-1.5">
           <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-            Assigned Route
+            {t.assignedRouteLabel}
           </label>
           <select
             value={busRouteId}
             onChange={(e) => setBusRouteId(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/40 text-sm text-on-surface"
           >
-            <option value="">Remove from Bus Service</option>
+            <option value="">{t.removeFromBus}</option>
             {busRoutes.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name} ({r.busNumber})
@@ -803,7 +1100,7 @@ const ManageBusModal: React.FC<{
           <>
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                Stop Location
+                {t.stopLocationLabel}
               </label>
               <input
                 type="text"
@@ -816,7 +1113,7 @@ const ManageBusModal: React.FC<{
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">
-                Bus Fee Status
+                {t.busFeeStatusLabel}
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {(['Paid', 'Unpaid'] as BusFeeStatus[]).map((status) => (
@@ -830,7 +1127,7 @@ const ManageBusModal: React.FC<{
                         : 'bg-surface-container-lowest/50 border-outline-variant/30 text-on-surface-variant'
                     }`}
                   >
-                    {status}
+                    {translateBusFeeStatus(status, t)}
                   </button>
                 ))}
               </div>
@@ -844,13 +1141,13 @@ const ManageBusModal: React.FC<{
             onClick={onClose}
             className="px-4 py-2.5 rounded-full text-xs font-bold text-on-surface-variant hover:bg-surface-container-high cursor-pointer"
           >
-            Cancel
+            {t.cancel}
           </button>
           <button
             type="submit"
             className="gold-glow-btn px-6 py-2.5 rounded-full text-xs font-extrabold cursor-pointer"
           >
-            Save Assignment
+            {t.saveAssignment}
           </button>
         </div>
       </form>
